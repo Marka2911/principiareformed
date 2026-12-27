@@ -1,4 +1,6 @@
 import { useId, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiPaperclip } from "react-icons/fi";
 import "./cvTemplate.css";
 
 function Portrait({ member }) {
@@ -74,6 +76,11 @@ export default function CvTemplate({ members = [] }) {
         </aside>
 
         <div className="cv-details" id={profileId} aria-label={`Perfil complet de ${member.name}`}>
+          {/* Tablet and mobile (Figma EQUIP_TABLET/MOBILE): the selected person's summary. */}
+          <section className="cv-detail-section cv-selected-summary">
+            <h2>{member.name} <span>– {member.role}</span></h2>
+            <p>{member.summary}</p>
+          </section>
           <section className="cv-detail-section" data-reveal="fade">
             <h2>Descripció</h2>
             {(member.description?.length ? member.description : [member.summary]).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
@@ -81,8 +88,9 @@ export default function CvTemplate({ members = [] }) {
           {!!member.publications?.length && <section className="cv-detail-section" data-reveal="fade">
             <h2>Publicacions</h2>
             <ul className="cv-publications">{member.publications.map((publication, index) => <li key={index}>
-              <span aria-hidden="true">♧ </span>{publication.url ? <a href={publication.url}>{publication.title}</a> : publication.title}
+              <FiPaperclip aria-hidden="true" />{publication.url ? <a href={publication.url}>{publication.title}</a> : publication.title}
             </li>)}</ul>
+            <Link className="cv-publications-more" to="/trajectoria#publicacions">Veure totes les publicacions →</Link>
           </section>}
           {!!member.languages?.length && <section className="cv-detail-section" data-reveal="fade">
             <h2>Idiomes</h2>

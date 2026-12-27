@@ -18,7 +18,7 @@ function ForthSection() {
             actua, estem preparats per assumir nosaltres mateixos les tasques
             que calen per construir un model més just i participatiu.
           </div>
-          <Link key="trajectoria" to="/trajectoria" className="forth-section-text-title motion-link">
+          <Link key="trajectoria" to="/trajectoria" className="motion-link motion-link-dark">
             Veure la trajectòria completa →
           </Link>
         </div>

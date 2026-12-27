@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { FaCheck } from "react-icons/fa";
 import "./ProjectesTemplate.css";
 import ProjectesButton from "./ProjectesButton.js";
 import { IoIosRadioButtonOn } from "react-icons/io";
 import Line from "./Line.js";
+import Dialog from "./Dialog.js";
+import { shareLink } from "../utils/share";
+import { mailtoLink } from "../data/contacte";
 
 const ProjectesTemplate = ({
   backgroundColor,
@@ -13,6 +16,8 @@ const ProjectesTemplate = ({
   boxTitle,
   boxSubtitle,
   boxSubtitleActive,
+  boxSubtitleBg,
+  boxBordered = false,
   boxDescription,
   boxItemTitle,
   boxWhatToDoFirst,
@@ -27,15 +32,25 @@ const ProjectesTemplate = ({
   boxOtherButtonTitle,
   boxOtherButtonDescription,
   boxNotFunciontingButtonText,
-  boxNotFunciontingButtonBackground,
-
-  // EL TEXT EXTRA DEL POPUP
-  boxDetailTextP1,
-  boxDetailTextP2,
-  boxDetailTextP3,
-  boxDetailTextP4,
+  boxUrl,
 }) => {
   const [detallAmpliat, setDetallAmpliat] = useState(false);
+  const [shareStatus, setShareStatus] = useState("");
+  const popupTitleId = useId();
+  const slug = boxTitle.toLowerCase().replace(/\s+/g, "-");
+
+  const share = async () => {
+    try {
+      const result = await shareLink({
+        title: `${boxTitle} · Principia`,
+        text: boxDescription,
+        url: `${window.location.origin}/projectes#${slug}`,
+      });
+      setShareStatus(result === "copied" ? "Enllaç copiat!" : "");
+    } catch {
+      setShareStatus("No s'ha pogut compartir. Torna-ho a provar.");
+    }
+  };
 
   const whatToDo = [
     {
@@ -52,19 +67,31 @@ const ProjectesTemplate = ({
     },
   ];
 
+  // With an address, "Instal·la't la app" and "Obrir Online" open the project in a new tab.
+  const LeftButton = boxUrl ? "a" : "button";
+  const linkProps = boxUrl
+    ? { href: boxUrl, target: "_blank", rel: "noopener noreferrer" }
+    : { type: "button" };
+
   const renderProjectBox = (isPopup = false) => {
     return (
-      <div className={`projectes-box ${isPopup ? "projectes-box-popup" : ""}`} data-reveal={isPopup ? undefined : "fade"}>
+      <div
+        className={`projectes-box${boxBordered ? " projectes-box-bordered" : ""}${isPopup ? " projectes-box-popup" : ""}`}
+        id={isPopup ? undefined : slug}
+        data-reveal={isPopup ? undefined : "fade"}
+      >
         <div className="projectes-box-image-wrapper">
           <img src={boxLogo} alt="Logo" />
         </div>
 
         <div className="projectes-box-text-wrapper">
-          <div className="box-title">{boxTitle}</div>
+          <div className="box-title" id={isPopup ? popupTitleId : undefined}>
+            {boxTitle}
+          </div>
 
           <div
             className="box-subtitle"
-            style={{ backgroundColor: backgroundColor }}
+            style={{ backgroundColor: boxSubtitleBg }}
           >
             <IoIosRadioButtonOn style={{ color: boxSubtitleActive }} />
 
@@ -78,97 +105,35 @@ const ProjectesTemplate = ({
           <div className="box-to-do-wrapper">
             {whatToDo.map((item, index) => (
               <div className="box-to-do-text" key={index}>
-                <FaCheck className="box-to-do-icon" />
-
-                <div className="box-to-do-title">{item.title}</div>
-
-                <div className="box-to-do-description">{item.description}</div>
+                <FaCheck className="box-to-do-icon" aria-hidden="true" />
+                <p className="box-to-do-line">
+                  <span className="box-to-do-title">{item.title.trim()}</span>{" "}
+                  <span className="box-to-do-description">{item.description}</span>
+                </p>
               </div>
             ))}
           </div>
-
-          {/* NOMÉS APAREIX AL POPUP */}
-          {isPopup && (
-            <div className="box-detail-text">
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-                lobortis hendrerit tortor. Nam sit amet vehicula dolor, eu
-                interdum odio. Vivamus in condimentum purus. Aenean orci ipsum,
-                vestibulum sed nisi fringilla, varius hendrerit lacus. Duis non
-                urna eget elit euismod ultrices ac in odio. Vivamus viverra ante
-                quis commodo luctus. Pellentesque pulvinar dui in dolor
-                sollicitudin consequat. Vestibulum sapien nisl, consectetur id
-                augue nec, volutpat pulvinar nulla. Ut varius ante ut enim
-                facilisis, sed mattis ante fringilla. Sed consectetur, sapien ac
-                hendrerit viverra, odio tellus faucibus lacus, eu imperdiet ex
-                tellus sit amet sem. Quisque nec faucibus diam. Etiam eros
-                tortor, blandit in purus eget, bibendum consequat lacus.
-              </p>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-                lobortis hendrerit tortor. Nam sit amet vehicula dolor, eu
-                interdum odio. Vivamus in condimentum purus. Aenean orci ipsum,
-                vestibulum sed nisi fringilla, varius hendrerit lacus. Duis non
-                urna eget elit euismod ultrices ac in odio. Vivamus viverra ante
-                quis commodo luctus. Pellentesque pulvinar dui in dolor
-                sollicitudin consequat. Vestibulum sapien nisl, consectetur id
-                augue nec, volutpat pulvinar nulla. Ut varius ante ut enim
-                facilisis, sed mattis ante fringilla. Sed consectetur, sapien ac
-                hendrerit viverra, odio tellus faucibus lacus, eu imperdiet ex
-                tellus sit amet sem. Quisque nec faucibus diam. Etiam eros
-                tortor, blandit in purus eget, bibendum consequat lacus.
-              </p>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-                lobortis hendrerit tortor. Nam sit amet vehicula dolor, eu
-                interdum odio. Vivamus in condimentum purus. Aenean orci ipsum,
-                vestibulum sed nisi fringilla, varius hendrerit lacus. Duis non
-                urna eget elit euismod ultrices ac in odio. Vivamus viverra ante
-                quis commodo luctus. Pellentesque pulvinar dui in dolor
-                sollicitudin consequat. Vestibulum sapien nisl, consectetur id
-                augue nec, volutpat pulvinar nulla. Ut varius ante ut enim
-                facilisis, sed mattis ante fringilla. Sed consectetur, sapien ac
-                hendrerit viverra, odio tellus faucibus lacus, eu imperdiet ex
-                tellus sit amet sem. Quisque nec faucibus diam. Etiam eros
-                tortor, blandit in purus eget, bibendum consequat lacus.
-              </p>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-                lobortis hendrerit tortor. Nam sit amet vehicula dolor, eu
-                interdum odio. Vivamus in condimentum purus. Aenean orci ipsum,
-                vestibulum sed nisi fringilla, varius hendrerit lacus. Duis non
-                urna eget elit euismod ultrices ac in odio. Vivamus viverra ante
-                quis commodo luctus. Pellentesque pulvinar dui in dolor
-                sollicitudin consequat. Vestibulum sapien nisl, consectetur id
-                augue nec, volutpat pulvinar nulla. Ut varius ante ut enim
-                facilisis, sed mattis ante fringilla. Sed consectetur, sapien ac
-                hendrerit viverra, odio tellus faucibus lacus, eu imperdiet ex
-                tellus sit amet sem. Quisque nec faucibus diam. Etiam eros
-                tortor, blandit in purus eget, bibendum consequat lacus.
-              </p>
-            </div>
-          )}
 
           <Line />
 
           <div className="box-button-wrapper">
             {boxNotFunciontingButtonText !== undefined ? (
-              <button
-                className="box-button-left"
-                style={{
-                  backgroundColor: boxNotFunciontingButtonBackground,
-                  border: "1px solid var(--primary-color)",
-                }}
+              <a
+                className="box-button-left box-button-notify"
+                href={mailtoLink({
+                  subject: `Avisa'm quan ${boxTitle} estigui disponible`,
+                  body: `Hola, vull rebre un avís per correu electrònic quan ${boxTitle} estigui disponible.`,
+                })}
               >
                 <div className="box-button-left-text">
                   <div className="box-butotn-left-text-title">
                     {boxNotFunciontingButtonText}
                   </div>
                 </div>
-              </button>
+              </a>
             ) : (
               <div className="box-button-left-wrapper">
-                <button className="box-button-left">
+                <LeftButton className="box-button-left" {...linkProps}>
                   <div className="box-button-left-icon">{boxButtonIcon}</div>
 
                   <div className="box-button-left-text">
@@ -180,9 +145,9 @@ const ProjectesTemplate = ({
                       {boxButtonDescription}
                     </div>
                   </div>
-                </button>
-                o
-                <button className="box-button-left">
+                </LeftButton>
+                <span className="box-button-or">o</span>
+                <LeftButton className="box-button-left" {...linkProps}>
                   <div className="box-button-left-icon">
                     {boxOtherButtonIcon}
                   </div>
@@ -196,27 +161,23 @@ const ProjectesTemplate = ({
                       {boxOtherButtonDescription}
                     </div>
                   </div>
-                </button>
+                </LeftButton>
               </div>
             )}
 
-            <div
-              onClick={() => {
-                if (isPopup) {
-                  setDetallAmpliat(false);
-                } else {
-                  setDetallAmpliat(true);
-                }
+            <ProjectesButton
+              text={isPopup ? "Tancar" : "Veure detall"}
+              firstBg="var(--primarydark-color)"
+              firstProps={{
+                onClick: () => setDetallAmpliat(!isPopup),
+                "aria-haspopup": isPopup ? undefined : "dialog",
               }}
-            >
-              <ProjectesButton
-                text={isPopup ? "Tancar Detall" : "Veure Detall"}
-                firstBg="var(--primarydark-color)"
-                secondText="Compartir"
-                secondBg="var(--primary-color)"
-              />
-            </div>
+              secondText="Compartir"
+              secondBg="var(--primary-color)"
+              secondProps={{ onClick: share }}
+            />
           </div>
+          <div className="box-share-status" role="status">{shareStatus}</div>
         </div>
       </div>
     );
@@ -233,11 +194,14 @@ const ProjectesTemplate = ({
       </div>
 
       {detallAmpliat && (
-        <div className="projectes-popup-overlay">
-          <div className="projectes-popup-container">
-            {renderProjectBox(true)}
-          </div>
-        </div>
+        <Dialog
+          onClose={() => setDetallAmpliat(false)}
+          labelledBy={popupTitleId}
+          backdropClassName="projectes-popup-overlay"
+          className="projectes-popup-container"
+        >
+          {renderProjectBox(true)}
+        </Dialog>
       )}
     </>
   );

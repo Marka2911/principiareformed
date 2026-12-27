@@ -1,0 +1,172 @@
+CANVIS FETS A LA WEB DE PRINCIPIA
+=================================
+Data: 6 de desembre de 2026
+Projecte: principiareformed (React)
+Referències: document "7. WEB PRINCIPIA" (funcionalitats) i disseny de Figma (aspecte visual).
+Estat: cap canvi no està commitejat encara a git.
+
+
+1. COM ARRENCAR LA WEB
+----------------------
+- npm run dev        -> web (port 3000) + servidor de login i reunions (port 4000). És el que cal per provar el login.
+- npm start          -> només la web. El login NO funcionarà, perquè falta el servidor.
+- npm run serve      -> compila la web i ho serveix tot des d'un únic servidor (port 4000), com en producció.
+- npm run create-admin -> crea el primer administrador (o en promou un d'existent).
+- npm test           -> proves de la web (33 proves, totes passen).
+- npm run test:server -> proves del servidor (9 proves, totes passen).
+
+
+2. DISSENY (FIGMA) A TOTES LES PANTALLES
+----------------------------------------
+Tota la web segueix ara la tipografia, els colors i les mides de Figma a escriptori,
+tauleta (fins a 1100 px) i mòbil (fins a 600 px).
+- Colors comuns nous: fons suau (#f7fafa) i color de capçalera turquesa (#cfe9e8).
+- Columna de contingut de 1270 px amb marges laterals comuns.
+- Cap pàgina no es desborda lateralment a cap mida de pantalla.
+
+Capçalera i peu
+- Menú amb totes les pestanyes, "Inicia sessió" / "Registra't" i selector d'idioma.
+- Menú desplegable (hamburguesa) a tauleta i mòbil.
+- Selector d'idioma: CAT i ES (ES visible però encara sense traducció).
+- Peu: enllaços a totes les pestanyes, copiar el correu amb un clic, botó "Fes una donació"
+  (visible però sense funcionar, per decisió).
+
+Pàgina principal
+- Botons sota la descripció cap a "Qui som?" i "Projectes".
+- Accés a totes les pestanyes.
+- Targetes de Demarquia i Curia Qualitas:
+  - "Saber més" porta directament a la targeta corresponent de Projectes.
+  - "Obrir Online" de Demarquia obre https://demarquia.cooprincipia.org/
+- "Contacta amb nosaltres" també a tauleta i mòbil.
+- La cronologia mostra els quatre llibres.
+- Xarxes socials (@cooprincipia): Instagram, TikTok, X i YouTube.
+
+Qui som?
+- Disseny de Figma. Sense funcions (com diu el document).
+
+Els nostres valors
+- Botó de suggeriment: obre Contacte amb el missatge
+  "Hola, considero que hauríeu de tenir en compte dins dels vostres valors…" ja escrit.
+- "Descarrega PDF" baixa public/docs/valors-principia.pdf.
+- "Llegir més" desplega la llista numerada de valors i canvia a "Llegir menys".
+- "Veure Vídeo": visible, s'activarà quan hi hagi els enllaços de YouTube.
+
+Projectes
+- "Veure detall" obre una finestra amb el detall del projecte (Tancar o Escape per tancar).
+- "Compartir" fa servir el menú de compartir del dispositiu o copia l'enllaç.
+- Demarquia: "Instal·la't la app" i "Obrir Online" obren https://demarquia.cooprincipia.org/
+  L'adreça està en un sol lloc: src/data/projectes.js
+- Curia Qualitas: "Avisa'm" prepara un correu per rebre l'avís quan estigui disponible.
+
+Trajectòria
+- Capçalera turquesa; "Veure publicacions" baixa fins a les publicacions.
+- "Més informació" obre una finestra emergent.
+- Cronologia amb línia i punts, i targetes blanques per capítol.
+- Noves imatges de Figma per als capítols de Demarquia.
+- Publicacions: quadrícula de llibres i la targeta del llibre "Reflexions".
+- "Reflexions" (Comprar / Vista prèvia) es veu però no funciona, per decisió.
+- Pendent: els PDF dels llibres, els vídeos i els textos dels capítols.
+
+Equip impulsor
+- Fila "Més informació sobre l'equip… / Descarregar dossier" (el dossier encara no existeix).
+- Organigrama amb Pau i Marc.
+- "Saber més…" posa la targeta en turquesa i carrega el currículum i la descripció de la persona.
+- "Veure trajectòria completa" porta als detalls.
+- "Descarregar CV" (només qui en té; falta el de Pau).
+- Publicacions amb enllaç "Veure totes les publicacions" cap a Trajectòria.
+- Ara la web baixa automàticament a l'apartat quan un enllaç porta "#apartat".
+
+Entitats col·laboradores
+- Targetes blanques de 620 px, dues per fila a escriptori.
+- "Llegir més" obre el text complet de cada entitat.
+- "Visitar web" visible; falten les adreces web de les entitats.
+
+Contacte
+- Formulari (nom, organització, correu, assumpte, missatge, butlletí) que prepara un correu
+  amb tots els camps cap a principia.coop@gmail.com.
+- Copiar el correu, mapa de Google de Escudellers Blancs 1 (Barcelona),
+  botons "Obrir" de les xarxes socials i "Copia @cooprincipia".
+
+Pàgina 404
+- Disseny de Figma amb els camins de tornada; ajustada a tauleta.
+
+Finestres emergents (popups)
+- Component comú Dialog: s'obre centrat, bloqueja el desplaçament de la pàgina,
+  es tanca amb Escape o fent clic fora, i manté el focus del teclat a dins.
+
+
+3. LOGIN I REGISTRE
+-------------------
+Servidor nou (carpeta server/, Express) que desa les dades en fitxers JSON, sense base de dades.
+
+- Pàgines /login i /registre (src/pages/auth/AuthForm.js).
+- Registre: nom, correu i contrasenya (mínim 8 caràcters).
+- Contrasenyes: no es desen mai en clar, es guarden xifrades amb scrypt i sal.
+- Sessió amb galeta segura (HttpOnly, SameSite=Lax; "Secure" en producció amb HTTPS).
+- Quan s'inicia sessió, la capçalera mostra "Espai de treball" i "Tanca sessió".
+- Rols:
+    admin   -> pot fer-ho tot, i gestiona els usuaris.
+    gestor  -> crea reunions; gestiona les que ha creat o on està assignat.
+    membre  -> veu les reunions on està assignat i n'edita els esborranys.
+    pendent -> compte nou, sense accés fins que un administrador l'aprova.
+- Pàgina "Usuaris" (només admin): aprovar comptes nous, canviar rols, eliminar usuaris.
+  No es pot treure l'últim administrador.
+- Dades a server/data/ (users.json, meetings.json, documents.json, secret.key, pdfs/).
+  Aquesta carpeta no va a git: cal fer-ne còpies de seguretat i conservar-la entre desplegaments.
+
+
+4. CALENDARI DE REUNIONS
+------------------------
+Espai de treball privat (cal iniciar sessió amb un compte aprovat).
+
+- Pàgina /reunions:
+  - Calendari mensual amb botó "Avui".
+  - Llista de reunions del dia triat.
+  - "Properes reunions".
+- Crear i editar reunions (admin i gestor):
+  - títol, data, hora, durada, enllaç, descripció (fins a 255 caràcters) i persones assignades.
+  - Tipus: espontània (un sol dia) o permanent (es repeteix setmanal, quinzenal o mensualment
+    fins a una data; com a màxim dos anys).
+  - Es pot cancel·lar o reprendre un dia concret d'una reunió que es repeteix.
+  - Eliminar una reunió esborra també les seves actes i PDF.
+- Actes de reunió (/documents):
+  - Cada reunió té la seva acta, creada a partir d'una plantilla.
+  - Editor de text amb format (títols, negreta, cursiva, subratllat, llistes, enllaços).
+    El servidor neteja el contingut per seguretat.
+  - "Desa esborrany" i "Finalitzar reunió", que genera un PDF de l'acta
+    amb el logo i les fonts de Principia.
+  - "Descarrega PDF".
+  - Si algú altre ha desat canvis mentrestant, l'avisa en lloc de sobreescriure'ls.
+
+
+5. PROVES I COMPROVACIONS
+-------------------------
+- 33 proves de la web i 9 del servidor, totes correctes.
+- Revisió automàtica del codi (lint) sense errors.
+- La compilació de producció funciona.
+- Comprovació al navegador de totes les funcions de l'apartat 7.1.3 del document.
+- Comparació visual amb Figma a escriptori, tauleta i mòbil.
+- Login i registre provats de principi a fi amb un compte de prova, sense tocar les dades reals.
+
+
+6. ES VEU PERÒ ENCARA NO FUNCIONA (PER DECISIÓ O PER FALTA DE MATERIAL)
+-----------------------------------------------------------------------
+- Donacions (botó visible, sense finestra ni pagament).
+- Llibre "Reflexions" (comprar / vista prèvia).
+- Idioma ES (falten els textos en castellà).
+- Vídeos (falten els enllaços de YouTube).
+- Obrir i compartir els llibres (falten els PDF del Llibre 1 i 2).
+- "Visitar web" de les entitats (falten les adreces).
+- "Descarregar dossier" i el CV de Pau.
+- "Llegir més" i "Descarrega PDF" dels capítols de Trajectòria (falten els textos).
+- Textos legals (privacitat, avís legal, cookies).
+
+
+7. MATERIAL PENDENT
+-------------------
+- PDF del Llibre 1 i del Llibre 2.
+- Enllaços de YouTube dels vídeos.
+- Adreces web de les entitats col·laboradores.
+- Dossier de l'equip i CV de Pau.
+- Textos legals.
+- Textos en castellà (o confirmació que els preparem nosaltres per revisar).

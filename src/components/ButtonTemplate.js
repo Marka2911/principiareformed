@@ -6,12 +6,13 @@ const ButtonTemplate = ({
   background,
   color,
   as: Component = "button",
+  className = "",
   ...props
 }) => {
   return (
     <Component
       {...props}
-      className="template-button"
+      className={`template-button ${className}`.trim()}
       style={{backgroundColor: background, border: border, color: color}}
     >
       {Icon && <Icon />}

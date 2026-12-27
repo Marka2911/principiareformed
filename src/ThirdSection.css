@@ -1,18 +1,14 @@
 .third-section {
-  margin: 5rem 10rem 5rem 10rem;
   font-family: var(--primary-text-font);
   font-size: var(--header-text-menu-font-size);
   color: var(--text-color);
   /* font-weight: var(--header-text-menu-font-weight); */
+  padding: 60px var(--section-gutter) 48px;
 }
 a {
   text-decoration: none;
 }
-@media (max-width: 768px) {
-  .third-section {
-    margin: 2rem 2rem 2rem 2rem;
-  }
-}
+
 
 .third-section-wrapper {
   gap: 20rem;
@@ -47,21 +43,29 @@ a {
 }
 
 .third-section-text-title {
-  font-size: var(--header-text-menu-font-size);
-  font-weight: var(--second-section-title-font-weight);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--primary-color);
+  font-family: var(--secondary-text-font);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
 .third-section-text-subtitle {
   font-size: var(--second-section-subtitle-font-size);
-  color: var(--primarydark-color);
-  line-height: 1;
-  font-weight: bold;
+  color: var(--titles-color);
+  line-height: 1.26;
+  font-weight: 700;
+  font-family: var(--secondary-text-font);
 }
 
 .third-section-text-description {
-  font-size: var(--text-font-size);
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: normal;
+  font-family: var(--primary-text-font);
+  font-weight: 400;
+  color: var(--text-color);
+  text-align: justify;
 }
 
 .third-section-text-buttons-wrapper {
@@ -69,14 +73,17 @@ a {
   gap: 20px;
 }
 
+/* The logo PNGs carry a transparent margin of a quarter of their size on each side:
+   a 150px image shows Figma's 75px mark, and the negative margin removes the padding. */
 .third-section-demarquia-image {
-  height: 20px;
-  align-items: right;
+  width: 150px;
+  height: 150px;
+  margin: -38px;
 }
 
 .third-section-projects-wrapper {
   width: 100%;
-  margin: 5rem 0rem 5rem 0rem;
+  margin: 40px 0;
   display: flex;
   gap: 30px;
   justify-content: space-around;
@@ -89,21 +96,21 @@ a {
 }
 
 .third-section-demarquia-wrapper {
-  padding: 3rem;
+  padding: 24px;
   display: flex;
   border-radius: 15px;
   border: 1px solid var(--primary-color);
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .third-section-curia-wrapper {
-  padding: 3rem;
+  padding: 24px;
   display: flex;
   border-radius: 15px;
   border: 1px solid var(--primary-color);
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 .third-section-demarquia-first-wrapper {
@@ -114,25 +121,26 @@ a {
   align-items: center;
 }
 .third-section-demarquia-first-wrapper-text {
-  padding: 0.8rem;
+  padding: 6px 10px;
   border-radius: 25px;
   background-color: var(--primary-color-opacity);
-  color: var(--primarydark-color);
+  color: var(--titles-color);
+  font-family: var(--primary-text-font);
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
 }
 
-.third-section-demarquia-image {
-  height: 100px;
-  align-items: right;
-}
 .third-section-demarquia-second-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 .third-section-demarquia-second-wrapper-text {
   font-size: var(--third-section-projects-title-font-size);
   font-weight: var(--third-section-projects-title-font-weight);
   color: var(--titles-color);
+  font-family: var(--secondary-text-font);
 }
 
 .third-section-demarquia-third-wrapper {
@@ -140,4 +148,20 @@ a {
   color: var(--primary-color);
   display: flex;
   justify-content: space-between;
+}
+
+.third-section-demarquia-description {
+  font-family: var(--primary-text-font);
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* Figma HOME_TABLET / HOME_MOBILE: no logo pair beside the text; compact cards. */
+@media (max-width: 1100px) {
+  .third-section-image-wrapper {
+    display: none;
+  }
+
 }

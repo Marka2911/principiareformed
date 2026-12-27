@@ -1,15 +1,12 @@
 .sixth-section {
-  padding: 5rem 10rem 5rem 10rem;
+  padding: 60px var(--section-gutter) 48px;
   font-family: var(--primary-text-font);
   font-size: var(--header-text-menu-font-size);
   color: var(--text-color);
   background-color: var(--background-color);
   /* font-weight: var(--header-text-menu-font-weight); */
-}@media (max-width: 768px) {
-  .sixth-section {
-    padding: 2rem 2rem 2rem 2rem;
-  }
 }
+
 
 .sixth-section-colabs-img {
   display: flex;
@@ -42,5 +39,30 @@
   .sixth-section-wrapper {
     flex-direction: column;
     gap: 2rem;
+  }
+}
+
+/* Figma HOME_TABLET / HOME_MOBILE: the partner logos wrap in rows, left aligned. */
+@media (max-width: 1100px) {
+  .sixth-section-colabs-img {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .sixth-section-colabs-img img {
+    width: auto;
+    height: 52px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sixth-section-colabs-img {
+    gap: 20px 28px;
+  }
+
+  .sixth-section-colabs-img img {
+    height: 42px;
   }
 }

@@ -1,0 +1,215 @@
+/* Figma 404_NOT_FOUND: text column on the left, a large "404" on the right.
+   Tablet and mobile stack the "404" under the text. */
+.error-page {
+  box-sizing: border-box;
+  min-height: calc(100vh - 73px);
+  display: grid;
+  grid-template-columns: minmax(0, 622px) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 14.3vw 6rem 14.7vw;
+  font-family: var(--secondary-text-font);
+  color: var(--titles-color);
+}
+
+.error-page-content {
+  min-width: 0;
+}
+
+.error-page-eyebrow {
+  margin: 0 0 8px;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.21em;
+  color: var(--primary-color);
+}
+
+.error-page-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 54px;
+  line-height: 0.943;
+  color: var(--titles-color);
+}
+
+.error-page-text {
+  margin: 37px 0 0;
+  max-width: 560px;
+  font-family: var(--primary-text-font);
+  font-size: 17px;
+  line-height: 1.49;
+}
+
+.error-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 22px;
+  margin: 42px 0 0 4px;
+}
+
+.error-page-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 50px;
+  border-radius: 8px;
+  font-size: 20px;
+  line-height: 1.49;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform var(--motion-duration-fast, 180ms) var(--motion-ease-feedback, ease-out),
+    box-shadow var(--motion-duration-fast, 180ms) var(--motion-ease-feedback, ease-out);
+}
+
+.error-page-button-primary {
+  padding: 0 35px;
+  background: var(--primary-color);
+  color: var(--background-color);
+  font-weight: 700;
+}
+
+.error-page-button-outline {
+  padding: 0 21px;
+  border: 1px solid var(--primarydark-color);
+  color: var(--titles-color);
+  font-weight: 400;
+}
+
+.error-page-line {
+  margin: 35px 0 0 4px;
+  border: 0;
+  border-top: 1px solid var(--primary-color);
+}
+
+.error-page-shortcuts-title {
+  margin: 28px 0 0 4px;
+  font-family: var(--primary-text-font);
+  font-size: 12px;
+  line-height: 1.49;
+  text-transform: uppercase;
+}
+
+.error-page-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 22px 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.error-page-chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: 39px;
+  padding: 0 33px;
+  border: 1px solid var(--primary-color);
+  border-radius: 999px;
+  background: rgba(31, 182, 185, 0.1);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.49;
+  color: var(--titles-color);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--motion-duration-fast, 180ms) var(--motion-ease-feedback, ease-out);
+}
+
+.error-page-code {
+  margin: 0;
+  justify-self: end;
+  font-weight: 600;
+  font-size: clamp(170px, 12.5vw, 240px);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--primarydark-color);
+  white-space: nowrap;
+}
+
+.error-page-code span {
+  color: var(--primary-color);
+}
+
+.error-page a:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .error-page-button:hover,
+  .error-page-chip:hover {
+    transform: translateY(-1px);
+  }
+
+  .error-page-button:hover {
+    box-shadow: 0 3px 8px rgba(11, 85, 96, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .error-page-button,
+  .error-page-chip {
+    transition: none;
+  }
+
+  .error-page-button:hover,
+  .error-page-chip:hover {
+    transform: none;
+  }
+}
+
+/* Tablet and mobile frames: one column, "404" below. */
+@media (max-width: 1200px) {
+  .error-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 3rem;
+    padding: 3rem 26px 4rem;
+  }
+
+  .error-page-code {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .error-page-title {
+    font-size: 52px;
+  }
+
+  .error-page-text {
+    margin-top: 20px;
+  }
+
+  .error-page-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 20px;
+  }
+
+  .error-page-shortcuts {
+    gap: 10px;
+  }
+
+  .error-page-chip {
+    height: 33px;
+    padding: 0 22px;
+    font-size: 12px;
+  }
+}
+
+/* Figma 404_TABLET: more air above the text and a 250px "404". */
+@media (min-width: 601px) and (max-width: 1200px) {
+  .error-page {
+    gap: 4.5rem;
+    padding-top: 86px;
+  }
+
+  .error-page-code {
+    font-size: 250px;
+  }
+}

@@ -1,113 +1,292 @@
+/* Figma CONTACTE: white intro, then on the surface the form card (849px) and a 388px
+   column with Ubicació, Adreça electrònica and Segueix-nos. */
+.contacte-hero {
+  min-height: 497px;
+}
+
+.contacte-hero .menu-title-subtitle {
+  max-width: 1084px;
+}
+
+.contacte-hero .menu-title-description {
+  max-width: 1268px;
+}
+
 .contacte-info-wrapper {
-
-  padding: 10rem 20rem 15rem 10rem;
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: minmax(0, 849px) minmax(0, 388px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 26px;
+  padding: 34px var(--section-gutter) 92px;
+  background-color: var(--surface-color);
 }
 
-.contacte-info-email {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.contacte-info-other-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
+.contacte-info-email,
 .other-info-wrapper {
   display: flex;
   flex-direction: column;
-  width: 100%;
-  gap: 1rem;
-}
-.contacte-email-title {
-  font-size: var(--third-section-projects-title-font-size);
-  font-weight: var(--third-section-projects-title-font-weight);
-  color: var(--titles-color);
-}
-.contacte-email-formulari-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.contacte-email-formulari {
-  display: flex;
-  justify-content: space-between;
-  gap: 4rem;
+  border-radius: 8px;
+  background-color: var(--background-color);
 }
 
-.forumlari-template-input {
-  border: 1px solid var(--primary-color);
-  padding: 0.5rem;
-  border-radius: 15px;
-  width: 100%;
+.contacte-info-email {
+  padding: 28px 28px 30px 18px;
 }
-.formulari-template {
-  width: 100%;
+
+.contacte-info-email > .llibre-info {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.contacte-info-other-info {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 18px;
+}
+
+.other-info-wrapper {
+  gap: 0;
+  padding: 17px 25px 20px;
+}
+
+.other-info-wrapper > .llibre-info {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.contacte-email-title {
+  font-family: var(--secondary-text-font);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--titles-color);
+}
+
+/* Fields: two columns of 390px (Missatge spans both). */
+.contacte-email-formulari-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 390px));
+  justify-content: space-between;
+  gap: 11px 23px;
+  margin-top: 33px;
+}
+
+.contacte-email-formulari {
+  display: contents;
+}
+
+.contacte-email-formulari > .formulari-template:only-child,
+.contacte-email-formulari-wrapper > :not(.contacte-email-formulari) {
+  grid-column: 1 / -1;
+}
+
+.formulari-template {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
 }
 
 .formulari-template-text {
-  font-family: var(--primary-color);
-  font-size: var(--text-font-size);
+  font-family: var(--primary-text-font);
+  font-size: 13px;
+  line-height: 1.1;
   color: var(--titles-color);
-  font-weight: 500;
+}
+
+.forumlari-template-input,
+.forumlari-template-input-message {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 11px;
+  border: 0.7px solid #a3e8e8;
+  border-radius: 8px;
+  background-color: var(--surface-color);
+  font-family: var(--primary-text-font);
+  font-size: 15px;
+  color: var(--text-color);
+}
+
+.forumlari-template-input {
+  height: 39px;
+}
+
+.forumlari-template-input::placeholder,
+.forumlari-template-input-message::placeholder {
+  color: rgba(74, 122, 126, 0.6);
 }
 
 .forumlari-template-input-message {
-  border: 1px solid var(--primary-color);
-  min-height: 50px;
-  padding: 0.5rem;
-  border-radius: 15px;
-  width: 100%;
+  min-height: 99px;
+  padding-top: 10px;
+  resize: vertical;
 }
 
 .contacte-formulari-checkbox {
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.contacte-formulari-checkbox input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--primarydark-color);
+}
+
+.contacte-formulari-checkbox .llibre-info {
+  font-size: 15px;
+}
+
+.contacte-email-formulari-wrapper .projectes-button-wrapper {
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.contacte-email-formulari-wrapper .projectes-button-buttons {
+  height: 36px;
+  padding: 0 22px;
+  border-radius: 8px;
+  font-family: var(--secondary-text-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contacte-email-formulari-wrapper .llibre-info:empty {
+  display: none;
+}
+
+.contacte-email-formulari-wrapper .box-line {
+  height: 1px;
+  margin: 8px 0 12px;
 }
 
 .contacte-email-title-small {
-  font-size: var(--first-section-title-font-size);
-  font-weight: var(--third-section-projects-title-font-weight);
+  font-family: var(--secondary-text-font);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--titles-color);
 }
 
-
-.other-info-social-media{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+.contacte-info-email > .contacte-email-title-small {
+  margin-top: 10px;
 }
 
-.other-info-button-wrapper{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1rem;
-    border-radius: 15px;
-    padding: 0.5rem;
-    font-weight: bold;
-    background-color: transparent;
-    border: 1px solid var(--primary-color);
-    color: var(--primary-color);
-    font-size: var(--text-font-size) ;
+.other-info-img {
+  margin-top: 17px;
 }
 
-.a-big-icon{
-    font-size: var(--second-section-subtitle-font-size);
+.other-info-social-media {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px -9px 0;
 }
 
+.other-info-wrapper .other-info-button-wrapper {
+  margin-top: 20px;
+}
 
-@media (max-width: 768px){
-    .contacte-info-wrapper{
-        padding: 2rem;
-        display: flex;
-        flex-direction: column;
-    }
+.other-info-button-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 43px;
+  padding: 0;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  background-color: transparent;
+  font-family: var(--secondary-text-font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-color);
+  cursor: pointer;
+}
+
+.a-big-icon {
+  font-size: 22px;
+}
+
+/* The copy button sits inside "Segueix-nos" in Figma. */
+.contacte-info-other-info > .other-info-wrapper:last-child {
+  margin-top: -18px;
+  padding-top: 0;
+  border-radius: 0 0 8px 8px;
+}
+
+.contacte-info-other-info > .other-info-wrapper:nth-last-child(2) {
+  padding-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.contacte-info-other-info > .other-info-wrapper:last-child .other-info-button-wrapper {
+  margin-top: 16px;
+}
+
+.contacte-info-other-info > .other-info-wrapper:last-child .llibre-info:empty {
+  display: none;
+}
+
+/* Figma CONTACTE_TABLET / MOBILE: everything in one column, fields included. */
+@media (max-width: 1100px) {
+  .contacte-hero {
+    min-height: 0;
+  }
+
+  .contacte-info-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 34px 10px 60px 14px;
+  }
+
+  .contacte-info-email {
+    padding: 28px 20px 30px 18px;
+  }
+
+  .contacte-email-formulari-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+
+  .contacte-info-other-info {
+    gap: 32px;
+  }
+
+  .other-info-wrapper {
+    padding: 17px 25px 22px;
+  }
+
+  .contacte-info-other-info > .other-info-wrapper:last-child {
+    margin-top: -32px;
+  }
+
+  .other-info-wrapper .other-info-button-wrapper {
+    max-width: 336px;
+  }
+}
+
+@media (max-width: 600px) {
+  .contacte-info-wrapper {
+    gap: 20px;
+    padding: 34px 6px 40px;
+  }
+
+  .contacte-info-email {
+    padding: 22px 6px 24px;
+  }
+
+  .contacte-info-other-info {
+    gap: 20px;
+  }
+
+  .contacte-info-other-info > .other-info-wrapper:last-child {
+    margin-top: -20px;
+  }
 }
 
 .other-info-button-wrapper:hover {
@@ -134,4 +313,48 @@
     .forumlari-template-input-message:focus {
         box-shadow: 0 0 0 3px rgba(8, 62, 70, 0.08);
     }
+}
+
+.forumlari-template-input-message {
+  box-sizing: border-box;
+  min-height: 7rem;
+  resize: vertical;
+  font: inherit;
+  color: var(--text-color);
+}
+
+.contacte-link {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.contacte-link:hover {
+  text-decoration: underline;
+}
+
+.contacte-copy {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.contacte-copy:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 3px;
+}
+
+.other-info-map {
+  display: block;
+  width: 100%;
+  height: 166px;
+  border: 0;
+  border-radius: 8px;
+}
+
+@media (max-width: 1100px) {
+  .other-info-map {
+    height: 240px;
+  }
 }

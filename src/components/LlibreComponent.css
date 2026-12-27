@@ -1,37 +1,66 @@
-
+/* Figma PUBLICACIO (165:716): 232px surface card, 18px title, author, text and two
+   46px buttons. */
 .llibre-component-wrapper {
-  padding: 1rem;
-  background-color: var(--surface-color);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  border-radius: 15px;
-
+  min-height: 232px;
+  box-sizing: border-box;
+  padding: 23px 15px 28px;
+  border-radius: 8px;
+  background-color: var(--surface-color);
 }
 
 .llibre-title {
   font-family: var(--secondary-text-font);
-  font-size: var(--first-section-title-font-size);
-  font-weight: bold;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--titles-color);
 }
 
 .llibre-info {
-  font-family: var(--primary-color);
-  font-size: var(--text-font-size);
+  font-family: var(--primary-text-font);
+  font-size: 14px;
+  line-height: 1.1;
   color: var(--text-color);
-  /* font-weight: 500; */
 }
 
-
-.publicacions-llibres {
-  display: flex;
-  gap: 2rem;
+.llibre-title + .llibre-info {
+  margin-top: 24px;
+  font-size: 13px;
 }
 
-@media (max-width: 768px){
-  .publicacions-llibres{
-    display: flex;
-    flex-direction: column;
+.llibre-title + .llibre-info + .llibre-info {
+  margin-top: 6px;
+}
+
+.llibre-component-wrapper .projectes-button-wrapper {
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.llibre-component-wrapper .projectes-button-buttons {
+  height: 46px;
+  padding: 0 40px;
+  border-radius: 8px;
+  font-family: var(--secondary-text-font);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .llibre-component-wrapper {
+    min-height: 0;
+    padding: 20px 10px 22px;
+  }
+
+  .llibre-component-wrapper .projectes-button-wrapper {
+    display: grid;
+    grid-template-columns: 199fr 156fr;
+  }
+
+  .llibre-component-wrapper .projectes-button-buttons {
+    padding: 0;
   }
 }

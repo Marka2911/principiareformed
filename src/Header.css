@@ -2,9 +2,9 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  height: 100px;
+  height: 73px;
   background-color: white;
-  border-bottom: 2px solid var(--primary-color);
+  border-bottom: 1px solid var(--primary-color);
   font-family: var(--primary-text-font);
   font-size: var(--header-text-menu-font-size);
   color: var(--primary-color);
@@ -43,9 +43,12 @@
 }
 .header-section-wrapper-menu-item {
   position: relative;
-  color: inherit;
+  color: var(--primarydark-color);
   text-decoration: none;
   font: inherit;
+  font-family: var(--primary-text-font);
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .header-section-wrapper-menu-item::after {
@@ -79,34 +82,40 @@
   text-decoration: none;
   transition: opacity var(--motion-duration-fast, 180ms)
     var(--motion-ease-feedback, ease-out);
+  font-family: var(--secondary-text-font);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primarydark-color);
 }
 
 .header-text-title {
-  font-size: var(--logo-principia-text);
-  color: var(--primary-color);
+  font-size: 21px;
+  color: var(--primarydark-color);
   font-weight: 600;
   text-decoration: none;
+  font-family: var(--secondary-text-font);
 }
 
 .header-button-register {
   background-color: var(--primary-color);
-  font-size: var(--text-font-size);
-  font-weight: 400;
-  padding: 7px 20px;
-  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 20px;
+  border-radius: 8px;
   border: none;
   color: var(--background-color);
   cursor: pointer;
+  font-family: var(--secondary-text-font);
 }
 
 .header-button-language {
   background-color: var(--background-color);
   padding: 7px 20px;
-  border-radius: 6px;
+  border-radius: 8px;
   border: var(--primary-color) 1px solid;
-  font-size: var(--text-font-size);
-  color: var(--primary-color);
-  font-weight: 600;
+  font-size: 14px;
+  color: var(--primarydark-color);
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -114,7 +123,6 @@
 .header-button-language {
   display: inline-block;
   box-sizing: border-box;
-  font-family: Arial, sans-serif;
   text-align: center;
   text-decoration: none;
   line-height: normal;
@@ -160,10 +168,13 @@
   }
 }
 
+/* The logo PNG has a transparent margin: Figma places it at 100px and lets it overflow the 73px bar. */
 .header-image {
-  width: 70px;
-  height: 70px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
+  margin: -14px -10px -13px 0;
+  pointer-events: none;
 }
 
 /* =========================
@@ -220,126 +231,181 @@
 }
 
 /* =========================
-   TABLET
+   TABLET + PHONE
+   Figma TABLET_HEADER / MOBILE_HEADER (73px, 1px line, logo, "Principia",
+   CAT and the menu icon) and TABLET_MENU_OPEN / MOBILE_MENU_OPEN.
 ========================= */
 
 @media (max-width: 1100px) {
-  .header-section-wrapper-menu,
-  .header-actions {
+  .header-section-wrapper-menu {
     display: none;
   }
 
   .header-section-wrapper {
     width: auto;
-    margin-left: 25px;
+    gap: 0;
+    margin-left: 12px;
+  }
+
+  /* Only CAT stays in the bar; login and register move into the menu. */
+  .header-actions {
+    width: auto;
+    margin-left: auto;
+    gap: 0;
+  }
+
+  .header-actions > :not(.language-selector) {
+    display: none;
   }
 
   .hamburger {
     display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 46px;
+    height: 46px;
+    margin: 0 35px 0 30px;
+    padding: 4px 2px;
+  }
+
+  .hamburger span {
+    width: 42px;
+    height: 3px;
+    background-color: var(--primarydark-color);
   }
 
   .mobile-menu {
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 0;
     left: 0;
-    width: 100%;
-    background-color: white;
-    border-bottom: 2px solid var(--primary-color);
-
+    bottom: 0;
+    width: min(519px, 100%);
+    box-sizing: border-box;
+    padding: 0 0 48px 48px;
+    background-color: var(--surface-color);
+    box-shadow: 2px 1px 25px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
-    gap: 20px;
-
-    padding: 25px 30px;
-    box-sizing: border-box;
-    max-height: calc(100vh - var(--header-offset, 102px));
-    max-height: calc(100dvh - var(--header-offset, 102px));
+    align-items: flex-start;
     overflow-y: auto;
     overscroll-behavior: contain;
+    z-index: 1000;
 
-    transform: translateY(-8px);
+    transform: translateX(-12px);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
     transition:
-      transform var(--motion-duration-fast, 180ms)
-        var(--motion-ease-out, ease-out),
-      opacity var(--motion-duration-fast, 180ms)
-        var(--motion-ease-out, ease-out),
+      transform var(--motion-duration-fast, 180ms) var(--motion-ease-out, ease-out),
+      opacity var(--motion-duration-fast, 180ms) var(--motion-ease-out, ease-out),
       visibility 0s var(--motion-duration-fast, 180ms);
-
-    z-index: 1000;
   }
 
   .mobile-menu.open {
-    transform: translateY(0);
+    transform: none;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transition-delay: 0s;
   }
 
-  .mobile-menu-item {
+  .mobile-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    height: 73px;
+    margin-bottom: 22px;
+    padding-right: 22px;
+  }
+
+  .mobile-menu-title {
+    font-family: var(--secondary-text-font);
+    font-size: 21px;
+    font-weight: 600;
+    color: var(--primarydark-color);
+  }
+
+  .mobile-menu-close {
+    display: flex;
+    padding: 6px;
+    background: none;
+    border: 0;
+    font-size: 36px;
+    color: var(--primarydark-color);
     cursor: pointer;
-    padding: 5px 0;
-
-    color: var(--primary-color);
-    font-family: var(--primary-text-font);
-    font-size: var(--header-text-menu-font-size);
-    font-weight: var(--header-text-menu-font-weight);
-
-    text-decoration: none;
-    transition: opacity var(--motion-duration-fast, 180ms)
-      var(--motion-ease-feedback, ease-out);
   }
 
-  .mobile-menu-actions > a {
+  .mobile-menu-close:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .mobile-menu-item {
     display: block;
+    padding: 0;
+    font-family: var(--primary-text-font);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 53px;
+    color: var(--primarydark-color);
+    text-decoration: none;
+    transition: opacity var(--motion-duration-fast, 180ms) var(--motion-ease-feedback, ease-out);
   }
 
-  .mobile-menu-divider {
-    width: 100%;
-    height: 1px;
-    background-color: var(--primary-color);
-    opacity: 0.3;
+  .mobile-menu-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 31px;
   }
 
-  .mobile-menu .header-button-register,
-  .mobile-menu .header-button-language {
-    width: 100%;
+  .mobile-menu-actions > .mobile-menu-item,
+  .mobile-menu-actions > .header-action-logout {
+    font-family: var(--secondary-text-font);
+    line-height: normal;
+  }
+
+  .mobile-menu .header-button-register {
+    padding: 6px 23px;
+    border-radius: 8px;
+    font-family: var(--secondary-text-font);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: normal;
   }
 }
 
-/* =========================
-   PHONE
-========================= */
-
 @media (max-width: 600px) {
-  .header {
-    height: 80px;
-  }
-
-  .header-image {
-    width: 55px;
-    height: 55px;
-  }
-
-  .header-section-wrapper {
-    margin-left: 15px;
-    gap: 10px;
-  }
-
-  .header-text-title {
-    font-size: 22px;
+  .header-actions {
+    margin-left: auto;
   }
 
   .hamburger {
-    margin-right: 10px;
+    margin: 0 35px 0 16px;
   }
 
   .mobile-menu {
-    padding: 20px;
+    width: 100%;
+    padding-left: 30px;
+    box-shadow: none;
+  }
+
+  .mobile-menu-item {
+    font-size: 24px;
+    line-height: 40px;
+  }
+
+  .mobile-menu-actions {
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .mobile-menu .header-button-register {
+    padding: 8px 27px;
+    font-size: 24px;
   }
 }
 
@@ -361,4 +427,32 @@
   .header-button-language:hover {
     transform: none;
   }
+}
+
+/* Logout is a button styled like the login link. */
+.header-action-logout {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.header-action-logout:focus-visible {
+  outline: 2px solid var(--primarydark-color);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1100px) {
+  .mobile-menu-actions > .header-action-logout {
+    display: block;
+    width: 100%;
+  }
+}
+
+.header .header-button-language {
+  font-family: var(--secondary-text-font);
 }

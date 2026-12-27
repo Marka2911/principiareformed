@@ -1,15 +1,41 @@
-.entitats-wrapper {
-    background-color: var(--surface-color);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 10rem 20rem 15rem 10rem;
-    gap: 5rem;
+/* Figma ENTITATS: white intro (title in 1084px), then the cards two by two on the surface. */
+.entitats-hero {
+  min-height: 604px;
 }
-@media (max-width: 768px) {
+
+.entitats-hero .menu-title-subtitle {
+  max-width: 1084px;
+}
+
+.entitats-hero .menu-title-description {
+  max-width: 1268px;
+}
+
+.entitats-wrapper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 620px));
+  justify-content: space-between;
+  gap: 30px 24px;
+  padding: 91px var(--section-gutter);
+  background-color: var(--surface-color);
+}
+
+@media (max-width: 1100px) {
+  .entitats-hero {
+    min-height: 0;
+  }
+
   .entitats-wrapper {
-    padding: 0rem;
-    flex-direction: column;
-    width: 100%;
+    grid-template-columns: minmax(0, 620px);
+    justify-content: center;
+    gap: 40px;
+    padding: 80px 46px;
+  }
+}
+
+@media (max-width: 600px) {
+  .entitats-wrapper {
+    gap: 24px;
+    padding: 24px 10px 40px;
   }
 }

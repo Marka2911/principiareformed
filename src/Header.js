@@ -1,14 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./Header.css";
 import logo from "./assets/logo_principia.png";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { MdClose } from "react-icons/md";
+import LanguageSelector from "./components/LanguageSelector";
+import { useAuth } from "./auth/AuthContext";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const menuToggleRef = useRef(null);
+  const menuCloseRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
+  const handleLogout = async () => {
+    closeMobileMenu();
+    if (await logout()) navigate("/");
+  };
   const closeMobileMenu = useCallback(() => {
     const navigation = headerRef.current?.querySelector("#mobile-navigation");
     if (navigation?.contains(document.activeElement)) {
@@ -49,6 +59,11 @@ function Header() {
     desktopQuery.addEventListener("change", closeOnDesktop);
     return () => desktopQuery.removeEventListener("change", closeOnDesktop);
   }, [closeMobileMenu]);
+
+  // The open menu covers the page (Figma TABLET/MOBILE_MENU_OPEN): start inside it.
+  useEffect(() => {
+    if (menuOpen) menuCloseRef.current?.focus();
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -119,9 +134,20 @@ function Header() {
 
         {/* DESKTOP ACTIONS */}
         <div className="header-actions">
-          <Link to="/errorpage" className="header-action-login">Inicia sessió</Link>
-          <Link to="/errorpage" className="header-button-register">Registra't</Link>
-          <Link to="/errorpage" className="header-button-language">CAT</Link>
+          {user ? (
+            <>
+              <Link to="/reunions" className="header-button-register">Espai de treball</Link>
+              <button type="button" className="header-action-login header-action-logout" onClick={handleLogout}>
+                Tanca sessió
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="header-action-login">Inicia sessió</Link>
+              <Link to="/registre" className="header-button-register">Registra't</Link>
+            </>
+          )}
+          <LanguageSelector />
         </div>
 
         {/* MOBILE HAMBURGER */}
@@ -147,6 +173,22 @@ function Header() {
         aria-label="Navegació mòbil"
         aria-hidden={!menuOpen}
       >
+        <div className="mobile-menu-top">
+          <span className="mobile-menu-title">Principia</span>
+          <button
+            ref={menuCloseRef}
+            type="button"
+            className="mobile-menu-close"
+            aria-label="Tancar menú"
+            tabIndex={menuOpen ? undefined : -1}
+            onClick={() => {
+              setMenuOpen(false);
+              menuToggleRef.current?.focus();
+            }}
+          >
+            <MdClose aria-hidden="true" />
+          </button>
+        </div>
         {menuItems.map((item) => (
           <Link
             key={item.path}
@@ -159,33 +201,46 @@ function Header() {
           </Link>
         ))}
 
-        <div className="mobile-menu-divider"></div>
-
         <div className="mobile-menu-actions">
-          <Link
-            to="/errorpage"
-            className="mobile-menu-item"
-            tabIndex={menuOpen ? undefined : -1}
-            onClick={closeMobileMenu}
-          >
-            Inicia sessió
-          </Link>
-          <Link
-            to="/errorpage"
-            className="header-button-register"
-            tabIndex={menuOpen ? undefined : -1}
-            onClick={closeMobileMenu}
-          >
-            Registra't
-          </Link>
-          <Link
-            to="/errorpage"
-            className="header-button-language"
-            tabIndex={menuOpen ? undefined : -1}
-            onClick={closeMobileMenu}
-          >
-            CAT
-          </Link>
+          {user ? (
+            <>
+              <button
+                type="button"
+                className="mobile-menu-item header-action-logout"
+                tabIndex={menuOpen ? undefined : -1}
+                onClick={handleLogout}
+              >
+                Tanca sessió
+              </button>
+              <Link
+                to="/reunions"
+                className="header-button-register"
+                tabIndex={menuOpen ? undefined : -1}
+                onClick={closeMobileMenu}
+              >
+                Espai de treball
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="mobile-menu-item"
+                tabIndex={menuOpen ? undefined : -1}
+                onClick={closeMobileMenu}
+              >
+                Inicia sessió
+              </Link>
+              <Link
+                to="/registre"
+                className="header-button-register"
+                tabIndex={menuOpen ? undefined : -1}
+                onClick={closeMobileMenu}
+              >
+                Registra't
+              </Link>
+            </>
+          )}
         </div>
       </nav>
     </header>

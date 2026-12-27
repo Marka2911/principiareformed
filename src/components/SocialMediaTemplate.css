@@ -1,34 +1,56 @@
+/* Figma SOCIAL row: icon, network name (12px) over the handle (18px), "Obrir" pill. */
 .social-media-template {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.sm-title {
-  font-size: var(--header-text-menu-font-size);
-  font-weight: var(--second-section-title-font-weight);
-  color: var(--titles-color);
-}
-.sm-text-name{
-    display: flex;
-    flex-direction: column;
-    gap: -10px;
-}
-
-.sm-button-open-style{
-    background-color: var(--primarydark-color);
-    border: 0px;
-    padding: 0.2rem 1rem 0.2rem 1rem;
-    border-radius: 15px;
-    color: var(--background-color);
-    cursor: pointer;
-    transition: transform var(--motion-duration-fast) var(--motion-ease-feedback);
+  gap: 14px;
 }
 
 .contacte-email-title-small-icon {
-  font-size: var(--menu-content-title-font-size);
-  font-weight: var(--third-section-projects-title-font-weight);
+  display: flex;
+  flex: none;
+  width: 26px;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--primary-color);
+}
+
+.sm-text-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.sm-title {
+  font-family: var(--secondary-text-font);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--titles-color);
+}
+
+.sm-text-name .contacte-email-title-small {
+  font-family: var(--primary-text-font);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-color);
+}
+
+.sm-button-open-style {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 63px;
+  height: 22px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--primarydark-color);
+  font-family: var(--secondary-text-font);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--background-color);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-feedback);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -45,13 +67,6 @@
 .sm-button-open-style:not(:disabled):active {
   transform: none;
   transition-duration: 0s;
-}
-
-.sm-button-open-style:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-  transform: none;
-  transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

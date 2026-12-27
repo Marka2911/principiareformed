@@ -2,24 +2,56 @@
   height: auto;
   width: 100%;
 }
+
+/* Figma QUI_SOM: 28px heading, then 16px justified paragraphs in the 1270px column. */
 .qui-som-content {
-  padding: 2rem 20rem 10rem 10rem;
-} @media (max-width: 768px) {
+  padding: 71px var(--section-gutter) 88px;
+}
+
+.qui-som-content-title {
+  font-family: var(--secondary-text-font);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--titles-color);
+}
+
+.qui-som-content-description {
+  margin-top: 30px;
+  font-family: var(--primary-text-font);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: justify;
+  color: var(--text-color);
+}
+
+.qui-som-content-description p {
+  margin: 0 0 26px;
+}
+
+.qui-som-content-description p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 1100px) {
   .qui-som-content {
-    padding: 2rem;
+    padding: 51px var(--section-gutter) 45px;
   }
 }
 
-.qui-som-content-title{
-    font-size: var(--menu-content-title-font-size);
-    font-style: var(--secondary-text-font);
-    font-weight: bold;
-    color: var(--titles-color);
-}
+/* Figma QUI_SOM_MOBILE: 13px side insets, left-aligned text. */
+@media (max-width: 600px) {
+  .qui-som-content {
+    padding: 29px 13px 60px;
+  }
 
-.qui-som-content-description{
-    font-size: var(--logo-principia-text);   
-    font-style: var(--primary-text-font);
-    font-weight: 300;
-    color: var(--text-color);
+  .qui-som-content-description {
+    margin-top: 17px;
+    text-align: left;
+  }
+
+  .qui-som-content-description p {
+    margin-bottom: 19px;
+  }
 }

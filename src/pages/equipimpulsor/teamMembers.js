@@ -3,6 +3,7 @@ import marc from "../../assets/imatge_marc.png";
 import marcCv from "../../assets/cvcat.pdf";
 
 // Content supplied by cv_template.png. Add cvUrl when a PDF is available.
+// For now the team is only Pau and Marc (Drive: "SEGUIMENT ACTUALITZACIÓ WEB").
 const teamMembers = [
   {
     id: "pau", name: "Pau Cereijo Darnaculleta", role: "President · Politòleg", image: pau,
@@ -44,8 +45,6 @@ const teamMembers = [
       { title: "Adquirides amb estudis", items: ["Emprenedoria social", "Anàlisi política i jurídica", "Educació cívica", "Disseny participatiu digital"] },
     ],
   },
-  { id: "antonio", name: "Antonio Garcia", role: "Tresorer · Economista", summary: "Assegura compliment normatiu i adapta processos participatius a marcs legals." },
-  { id: "marti", name: "Martí Salvador", role: "Àrea laboral · Expert en relacions internacionals", summary: "Dissenya metodologies participatives i facilita dinàmiques de coproducció." },
   {
     id: "marc", name: "Marc Mas Palomares", role: "Secretari · Informàtic", image: marc,
     summary: "Secretari de la cooperativa Principia, un jove informàtic que posa la tecnologia al servei de la transformació social, programant eines que fan la democràcia accessible.",
@@ -73,7 +72,6 @@ const teamMembers = [
       { title: "Mobilitat", items: ["Carnet de conduir", "Vehicle propi"] },
     ],
   },
-  { id: "alexander", name: "Alexander Ros", role: "Responsable de màrqueting", summary: "Coordina col·laboracions i acords amb administracions i entitats." },
 ];
 
 export default teamMembers;

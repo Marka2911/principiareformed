@@ -7,7 +7,6 @@ function QuiSom() {
         title="QUI SOM?"
         subtitle="Una cooperativa que no vol ser proveïdora. Vol ser agent."
         description="A Principia som una cooperativa de base transformadora que treballa per democratitzar les institucions públiques i fer-les més responsables, accessibles i coherents amb els valors que haurien de defensar: justícia social, transparència, inclusió, sostenibilitat, compromís comunitari."
-        backgroundColor="var(--surface-color)"
       />
       <div className="qui-som-content">
         <div className="qui-som-content-title" data-reveal>

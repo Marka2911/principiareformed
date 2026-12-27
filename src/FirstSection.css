@@ -1,14 +1,11 @@
 .first-section {
-    margin: 2rem 10rem 2rem 10rem;
     font-family: var(--primary-text-font);
     font-size: var(--header-text-menu-font-size);
     color: var(--text-color);
     /* font-weight: var(--header-text-menu-font-weight); */
-} @media (max-width: 768px) {
-    .first-section {
-        margin: 2rem 2rem 2rem 2rem;
-    }
+    padding: 72px var(--section-gutter) 60px;
 }
+
 .first-section-wrapper{
     display: flex;
     justify-content: space-around;
@@ -28,16 +25,18 @@
 
 
 .first-section-text-title{
-    font-size: var(--first-section-title-font-size);
-    font-weight: var(--first-section-title-font-weight);
+    font-size: 24px;
+    font-weight: 700;
     color: var(--primary-color);
+    font-family: var(--secondary-text-font);
 }
 
 .first-section-text-subtitle{
     font-size: var(--first-section-subtitle-font-size);
     color: var(--primarydark-color);
-    line-height: 1;
-    font-weight: bold;
+    line-height: 0.99;
+    font-weight: 700;
+    font-family: var(--secondary-text-font);
 }
 .first-section-image-wrapper img{
     width: 100%;
@@ -45,9 +44,12 @@
     align-items: right;
 }
 
-.first-selection-text-description{
-    font-size: var(--text-font-size);
-    line-height: 1.5;
+.first-section-text-description{
+    font-size: 16px;
+    line-height: normal;
+    font-family: var(--primary-text-font);
+    font-weight: 400;
+    color: var(--text-color);
 }
 .first-section-text-buttons-wrapper{
     display: flex;
@@ -63,14 +65,49 @@
 } */
 .projectes-button{
     background-color: var(--background-color);
-    padding: 7px 20px;
-    border-radius: 6px;
-    border: var(--primary-color) 1px solid;
-    font-size: var(--text-font-size);
-    color: var(--primary-color);
+    padding: 0 15px;
+    border-radius: 8px;
+    border: 1px solid var(--primarydark-color);
+    font-size: 15px;
+    color: var(--titles-color);
     font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 45px;
+    font-family: var(--secondary-text-font);
+    white-space: nowrap;
 }
 
 a{
     text-decoration: none;
+}
+
+/* Figma HOME_TABLET / HOME_MOBILE: the logo sits right under the buttons; its PNG has a
+   transparent margin, so the section needs no bottom padding. */
+@media (max-width: 1100px) {
+  .first-section {
+    padding-bottom: 0;
+  }
+
+  .first-section-image-wrapper {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+/* Figma HOME_MOBILE: 20px eyebrow (the title shrinks via the size token), smaller logo. */
+@media (max-width: 600px) {
+  .first-section {
+    padding-top: 47px;
+  }
+
+  .first-section-text-title {
+    font-size: 20px;
+  }
+
+  .first-section-image-wrapper {
+    max-width: 297px;
+  }
 }

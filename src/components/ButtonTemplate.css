@@ -1,8 +1,8 @@
 .template-button {
   background-color: var(--primary-color);
-  font-size: var(--text-font-size);
-  padding: 1rem;
-  border-radius: 6px;
+  font-size: 15px;
+  padding: 13px 16px;
+  border-radius: 8px;
   border: none;
   color: var(--background-color);
   display: flex;
@@ -12,7 +12,11 @@
   gap: 15px;
   white-space: nowrap;
   cursor: pointer;
+  text-decoration: none;
   transition: transform var(--motion-duration-fast) var(--motion-ease-feedback);
+  font-weight: 600;
+  line-height: normal;
+  box-sizing: border-box;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -44,4 +48,9 @@
     transform: none;
     transition: none;
   }
+}
+
+.template-button.template-button-small {
+  font-size: 13px;
+  padding: 11px 16px;
 }

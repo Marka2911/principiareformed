@@ -1,257 +1,438 @@
+/* Figma EQUIP_IMPULSOR band (247:1029): surface background; the team tree and the
+   detail cards in a 783px column, the CV panel (465px) beside them. */
 .cv-template {
-  padding: 5rem 20rem 0rem 10rem;
-  background: #f6f9f9;
+  padding: 40px var(--section-gutter) 80px;
+  background: var(--surface-color);
   color: var(--text-color);
   font-family: var(--primary-text-font);
-  font-size: 0.95rem;
-  line-height: 1.5;
 }
+
 .cv-template * {
   box-sizing: border-box;
 }
+
 .cv-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(0, 783px) minmax(0, 465px);
+  justify-content: space-between;
+  column-gap: 21px;
+  row-gap: 37px;
   align-items: start;
 }
+
 .cv-template h2,
 .cv-template h3 {
-  color: var(--primarydark-color);
+  margin: 0;
+  font-family: var(--secondary-text-font);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--titles-color);
+}
+
+.cv-template p {
   margin: 0;
 }
-.cv-template h2 {
-  font-size: 1.4rem;
+
+.cv-team > h2 {
+  font-size: 30px;
 }
-.cv-template h3 {
-  font-size: 1rem;
+
+.cv-team > p {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.1;
 }
-.cv-template p {
-  margin: 0.5rem 0 1rem;
-}
+
+/* Org chart: the first card on top, the rest under it, joined by a line. */
 .cv-team-tree {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 2rem;
-  padding: 1rem 0;
+  grid-template-columns: repeat(2, minmax(0, 355px));
+  justify-content: space-between;
+  gap: 34px 20px;
+  margin-top: 53px;
 }
+
 .cv-team-tree::before {
   content: "";
   position: absolute;
-  top: 2rem;
-  bottom: 2rem;
+  top: 40px;
+  bottom: 40px;
   left: 50%;
   width: 1px;
-  background: #b6d4d9;
+  background: var(--titles-color);
 }
+
 .cv-member-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: white;
-  border-radius: 6px;
-  padding: 1rem;
   min-width: 0;
+  min-height: 253px;
+  padding: 23px 10px 21px 20px;
+  border-radius: 8px;
+  background: var(--background-color);
 }
+
 .cv-member-card:nth-child(1),
-.cv-member-card:nth-child(n + 4) {
+.cv-member-card:nth-child(n + 4),
+.cv-member-card:nth-child(2):last-child {
   grid-column: 1 / -1;
-  width: calc(50% - 1rem);
   justify-self: center;
+  width: 355px;
+  max-width: 100%;
 }
+
 .cv-member-card:nth-child(2)::before,
 .cv-member-card:nth-child(3)::before {
   content: "";
   position: absolute;
+  top: -14px;
+  width: calc(50% + 10px);
   height: 1px;
-  background: #b6d4d9;
-  top: -0.5rem;
-  width: calc(50% + 1rem);
+  background: var(--titles-color);
 }
+
 .cv-member-card:nth-child(2)::before {
   left: 50%;
 }
+
 .cv-member-card:nth-child(3)::before {
   right: 50%;
 }
+
+.cv-member-card:nth-child(2):last-child::before {
+  display: none;
+}
+
 .cv-member-selected {
   background: #cbecee;
 }
+
 .cv-person-heading {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 14px;
 }
+
+.cv-person-heading h3 {
+  font-size: 20px;
+}
+
+/* Figma keeps the card names on one line. */
+.cv-member-card h3 {
+  white-space: nowrap;
+}
+
 .cv-person-heading p {
-  margin: 0.2rem 0 0;
-  font-size: 0.85rem;
+  margin-top: 8px;
+  font-family: var(--secondary-text-font);
+  font-size: 15px;
+  line-height: 1.1;
 }
+
+.cv-member-card > p {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.1;
+}
+
 .cv-portrait {
-  width: 52px;
-  height: 52px;
+  flex-shrink: 0;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   object-fit: cover;
-  flex-shrink: 0;
 }
+
 .cv-portrait-placeholder {
   display: block;
   background: var(--primarydark-color);
 }
+
 .cv-template button,
 .cv-actions a {
-  border-radius: 5px;
-  padding: 0.5rem 1rem;
-  font: inherit;
+  border-radius: 8px;
+  font-family: var(--secondary-text-font);
   cursor: pointer;
   text-decoration: none;
 }
+
 .cv-member-card button {
   align-self: flex-start;
+  height: 39px;
   margin-top: auto;
+  padding: 0 25px;
   border: 0;
   background: var(--primarydark-color);
-  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--background-color);
 }
+
+.cv-member-card > p + button {
+  margin-top: 20px;
+}
+
 .cv-template button:focus-visible,
 .cv-template a:focus-visible {
   outline: 3px solid var(--primary-color);
   outline-offset: 3px;
 }
-.cv-member-card button:hover,
-.cv-actions a:hover {
-  box-shadow: 0 3px 10px rgba(8, 62, 70, 0.15);
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-member-card button:hover,
+  .cv-actions a:hover {
+    box-shadow: 0 3px 10px rgba(8, 62, 70, 0.15);
+  }
 }
+
 .cv-member-card button:active,
 .cv-actions a:active {
   box-shadow: none;
 }
-.cv-team-note {
-  font-size: 0.8rem;
+
+.cv-team > .cv-team-note {
+  margin-top: 30px;
+  font-size: 13px;
+  line-height: 1.1;
   text-align: center;
 }
+
+/* CV panel (247:1032) */
 .cv-profile {
-  border: 1px solid #d5e4e6;
-  border-radius: 6px;
-  padding: 1.5rem;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 26px 18px 33px 33px;
+  border: 1px solid rgba(11, 85, 96, 0.2);
+  border-radius: 8px;
 }
+
+.cv-profile .cv-person-heading {
+  gap: 32px;
+}
+
+.cv-profile .cv-portrait {
+  width: 80px;
+  height: 80px;
+}
+
 .cv-profile h2 {
-  font-size: 1.05rem;
+  font-size: 20px;
 }
+
+.cv-profile .cv-person-heading p {
+  font-size: 14px;
+}
+
 .cv-timeline-section {
-  margin-top: 2rem;
+  margin-top: 41px;
 }
+
+.cv-timeline-section + .cv-timeline-section {
+  margin-top: 30px;
+}
+
 .cv-timeline-section h3 {
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
 }
+
 .cv-timeline {
+  margin: 20px 0 0;
+  padding: 0 0 0 12px;
   list-style: none;
-  border-left: 1px solid #8acdd0;
-  padding: 0 0 0 0.8rem;
+  border-left: 1px solid var(--primary-color);
 }
+
 .cv-timeline li {
   position: relative;
-  margin-bottom: 0.8rem;
-  font-size: 0.85rem;
+  margin-top: 14px;
 }
+
+.cv-timeline li:first-child {
+  margin-top: 0;
+}
+
 .cv-timeline li::before {
   content: "";
   position: absolute;
-  top: 0.45rem;
-  left: -1rem;
-  width: 6px;
-  height: 6px;
+  top: 4px;
+  left: -16px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--primary-color);
 }
+
 .cv-timeline strong,
 .cv-timeline span {
   display: block;
+  line-height: 1.1;
 }
+
 .cv-timeline strong {
-  color: var(--primarydark-color);
+  font-family: var(--secondary-text-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--titles-color);
 }
+
 .cv-timeline span {
-  font-size: 0.75rem;
+  margin-top: 6px;
+  font-size: 12px;
 }
+
 .cv-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-top: 2rem;
-  text-align: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
 }
+
+.cv-actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 284px;
+  max-width: 100%;
+  height: 48px;
+  font-size: 16px;
+}
+
 .cv-outline-button {
-  border: 1px solid var(--text-color);
-  color: var(--primarydark-color);
+  border: 1px solid var(--primarydark-color);
+  color: var(--titles-color);
 }
+
 .cv-download-button {
   background: var(--primary-color);
-  color: white;
+  color: var(--background-color);
 }
+
+/* Detail cards (247:1062) */
 .cv-details {
   grid-column: 1;
   display: grid;
-  gap: 1.25rem;
+  gap: 26px;
   scroll-margin-top: 2rem;
 }
+
 .cv-detail-section {
-  background: white;
-  padding: 1rem;
-  border-radius: 5px;
+  padding: 15px 10px 18px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.7);
 }
+
 .cv-detail-section h2 {
-  font-size: 1.1rem;
+  margin-bottom: 18px;
+  font-size: 20px;
   letter-spacing: 0.08em;
-  margin-bottom: 0.75rem;
 }
-.cv-detail-section p:last-child {
-  margin-bottom: 0;
+
+.cv-detail-section p {
+  font-size: 15px;
+  line-height: 1.3;
 }
+
+.cv-detail-section p + p {
+  margin-top: 20px;
+}
+
+.cv-selected-summary {
+  display: none;
+}
+
 .cv-publications {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
+
 .cv-publications li {
-  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.3;
 }
+
+.cv-publications li:first-child {
+  margin-top: 0;
+}
+
+.cv-publications svg {
+  flex: none;
+  color: var(--primary-color);
+}
+
 .cv-publications a {
-  color: var(--primarydark-color);
+  color: var(--titles-color);
 }
+
+.cv-publications-more {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
 .cv-languages {
   margin: 0;
 }
+
 .cv-languages div {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 1rem;
-  margin-top: 0.35rem;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.3;
 }
+
 .cv-languages dd {
+  width: 78px;
   margin: 0;
-  min-width: 75px;
-  background: #5dcacd;
-  color: #083e46;
-  border-radius: 5px;
+  padding: 3px 0;
+  border-radius: 8px;
+  background: rgba(31, 182, 185, 0.7);
+  color: var(--background-color);
   text-align: center;
-  padding: 0.1rem 0.5rem;
 }
+
 .cv-skills {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 16px 20px;
 }
+
 .cv-skills h3 {
-  font-size: 0.8rem;
+  font-size: 12px;
+  line-height: 1.3;
   text-transform: uppercase;
 }
+
 .cv-skills ul {
-  padding-left: 1.1rem;
-  margin: 0.3rem 0 0;
+  margin: 4px 0 0;
+  padding-left: 5px;
+  list-style: none;
 }
+
+.cv-skills li {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cv-skills li::before {
+  content: "· ";
+  font-size: 15px;
+}
+
 .cv-sr-only {
   position: absolute;
   width: 1px;
@@ -263,32 +444,147 @@
   white-space: nowrap;
   border: 0;
 }
-@media (max-width: 900px) {
-  .cv-template{
-    padding: 2rem;
+
+/* Figma EQUIP_TABLET: one column. The tree shows compact cards (the whole card picks the
+   person), then the selected summary, the detail cards and the CV panel last. */
+@media (max-width: 1100px) {
+  .cv-template {
+    padding: 40px 23px 70px;
   }
+
   .cv-layout {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .cv-team-tree {
+    grid-template-columns: repeat(2, minmax(0, 224px));
+    gap: 34px 20px;
+    margin-top: 36px;
+  }
+
+  .cv-member-card {
+    min-height: 0;
+    padding: 12px 12px 10px;
+  }
+
+  .cv-member-card:nth-child(1),
+  .cv-member-card:nth-child(n + 4),
+  .cv-member-card:nth-child(2):last-child {
+    width: 224px;
+  }
+
+  .cv-member-card > p {
+    display: none;
+  }
+
+  .cv-member-card .cv-person-heading {
+    flex-wrap: wrap;
+  }
+
+  .cv-member-card .cv-person-heading > div {
+    display: contents;
+  }
+
+  .cv-member-card .cv-person-heading h3 {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .cv-member-card .cv-person-heading p {
+    flex-basis: 100%;
+    margin-top: 0;
+  }
+
+  .cv-member-card button {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-size: 0;
+  }
+
+  .cv-member-card button:hover {
+    box-shadow: none;
+  }
+
   .cv-details {
-    grid-column: auto;
+    grid-column: 1;
+    order: 1;
+  }
+
+  .cv-profile {
+    grid-column: 1;
+    grid-row: auto;
+    order: 2;
+    padding: 26px 33px 30px;
+  }
+
+  .cv-profile .cv-portrait {
+    width: 100px;
+    height: 100px;
+  }
+
+  .cv-selected-summary {
+    display: block;
+  }
+
+  .cv-selected-summary h2 {
+    letter-spacing: 0;
+    margin-bottom: 14px;
+  }
+
+  .cv-selected-summary h2 span {
+    font-weight: 400;
   }
 }
-@media (max-width: 540px) {
-  .cv-team-tree,
+
+/* Figma EQUIP_MOBILE: name-only tree cards. */
+@media (max-width: 600px) {
+  .cv-template {
+    padding: 40px 12px 60px;
+  }
+
+  .cv-team-tree {
+    grid-template-columns: repeat(2, minmax(0, 178px));
+    gap: 16px 8px;
+  }
+
+  .cv-member-card:nth-child(1),
+  .cv-member-card:nth-child(n + 4),
+  .cv-member-card:nth-child(2):last-child {
+    width: 178px;
+  }
+
+  .cv-member-card {
+    padding: 16px 6px;
+  }
+
+  .cv-member-card .cv-person-heading p {
+    display: none;
+  }
+
+  .cv-member-card .cv-person-heading h3 {
+    font-size: 17px;
+  }
+
+  .cv-portrait {
+    width: 55px;
+    height: 55px;
+  }
+
   .cv-skills {
     grid-template-columns: minmax(0, 1fr);
   }
-  .cv-member-card:nth-child(n) {
-    grid-column: auto;
-    width: 100%;
-  }
-  .cv-team-tree::before,
-  .cv-member-card::before {
-    display: none;
-  }
+
   .cv-profile {
-    padding: 1rem;
+    padding: 20px 14px 24px;
+  }
+
+  .cv-profile .cv-person-heading {
+    gap: 16px;
   }
 }
 

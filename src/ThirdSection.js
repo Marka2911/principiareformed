@@ -3,6 +3,7 @@ import logo from './assets/frame_44.png';
 import logoDemarquia from './assets/logo_demarquia.png';
 import logoCuria from './assets/logo_curia.png';
 import { Link } from 'react-router-dom';
+import { DEMARQUIA_URL } from "./data/projectes";
 function ThirdSection() {
     return (<div className="third-section">
         <div className="third-section-wrapper" data-reveal>
@@ -25,7 +26,7 @@ function ThirdSection() {
             <div className="third-section-demarquia-wrapper" data-reveal>
                 <div className="third-section-demarquia-first-wrapper">
                     <div className="third-section-demarquia-first-wrapper-text">
-                        Participacio ciutadana
+                        Participació ciutadana
                     </div>
                     <img src={logoDemarquia} alt="Principia Logo" className="third-section-demarquia-image" />
                 </div>
@@ -33,17 +34,17 @@ function ThirdSection() {
                     <div className="third-section-demarquia-second-wrapper-text">
                         Demarquia
                     </div>
-                    <div>
+                    <div className="third-section-demarquia-description">
                         Plataforma de participació ciutadana per a una gestió pública més participativa, justa i eficient. El nostre primer projecte operatiu.
                     </div>
                 </div>
                 <div className="third-section-demarquia-third-wrapper">
-                    <Link key="projectes" to="projectes" className="motion-link">
+                    <Link to="/projectes#demarquia" className="motion-link motion-link-light">
                         Saber més →
                     </Link>
-                    <div>
+                    <a href={DEMARQUIA_URL} target="_blank" rel="noopener noreferrer" className="motion-link motion-link-light">
                         ↗ Obrir Online
-                    </div>
+                    </a>
                 </div>
             </div>
             <div className="third-section-demarquia-wrapper" data-reveal data-reveal-delay="70">
@@ -57,22 +58,19 @@ function ThirdSection() {
                     <div className="third-section-demarquia-second-wrapper-text">
                         Curia Qualitas
                     </div>
-                    <div>
+                    <div className="third-section-demarquia-description">
                         El nostre segon projecte, actualment en fase d'elaboració, orientat a ampliar l'impacte de la cooperativa en el sector públic.
                     </div>
                 </div>
                 <div className="third-section-demarquia-third-wrapper">
-                    <Link key="projectes" to="projectes" className="motion-link">
+                    <Link to="/projectes#curia-qualitas" className="motion-link motion-link-light">
                         Saber més →
                     </Link>
-                    <div>
-                        ↗ Obrir Online
-                    </div>
                 </div>
             </div>
         </div>
         <div className="third-section-footer">
-            <Link key="projectes" to="/projectes" className="motion-link">
+            <Link key="projectes" to="/projectes" className="motion-link motion-link-dark">
                 Veure tots els projectes →
             </Link>
         </div>

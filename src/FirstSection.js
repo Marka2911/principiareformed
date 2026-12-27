@@ -22,7 +22,7 @@ function FirstSections() {
             </Link>
 
             <Link key="projectes" className="projectes-button" to="/projectes">
-              Veure Projectes →
+              Veure projectes →
             </Link>
           </div>
         </div>

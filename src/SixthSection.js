@@ -30,7 +30,7 @@ function SixthSection() {
             <img src={logo_39} alt=""/>
             <img src={logo_40} alt=""/>
           </div>
-          <Link key="entitats" to="/entitats" className="second-section-text-title motion-link">
+          <Link key="entitats" to="/entitats" className="motion-link motion-link-dark">
             Veure totes les entitats →
           </Link>
         </div>

@@ -1,173 +1,325 @@
-.trajectoria-wrapper {
-  padding: 0rem 20rem 15rem 10rem;
-
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
+/* Figma TRAJECTORIA: teal intro (640px), a surface band with the timeline, then the
+   publications in the 1270px column. */
+.trajectoria-hero {
+  min-height: 640px;
 }
-@media (max-width: 768px) {
-  .trajectoria-wrapper {
-    padding: 2rem;
-  }
+
+.trajectoria-hero .menu-title-subtitle {
+  max-width: 906px;
+}
+
+.trajectoria-hero .projectes-button-wrapper {
+  gap: 11px;
+  margin-left: 1px;
+}
+
+.trajectoria-hero .projectes-button-buttons {
+  height: 47px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-family: var(--secondary-text-font);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.trajectoria-wrapper {
+  padding: 63px var(--section-gutter) 64px;
+  background-color: var(--surface-color);
 }
 
 .trajectoria-title {
-  font-size: var(--menu-content-title-font-size);
-  font-weight: bold;
-  color: var(--titles-color);
+  margin: 0;
   font-family: var(--secondary-text-font);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--titles-color);
 }
 
-.trajectoria-line-wrapper {
-  display: flex;
-  gap: 1.5rem;
-}
-
-.trajectoria-info {
+/* Vertical rule with a dot at each stage. */
+.trajectoria-timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-
-  /* Important so content takes remaining space */
-  flex: 1;
+  margin-top: 31px;
+  padding-left: 27px;
 }
 
-/* VERTICAL LINE */
-.trajectoria-line {
-  width: 1px;
-  background-color: var(--primary-color);
-  position: relative;
-  flex-shrink: 0;
-}
-
-/* FIRST DOT - PRINCIPIA */
-.trajectoria-dot {
-  width: 12px;
-  height: 12px;
-
-  background-color: var(--primary-color);
-  border-radius: 50%;
-
+.trajectoria-timeline::before {
+  content: "";
   position: absolute;
-
-  top: 0;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
+  top: 12px;
+  bottom: 18px;
+  left: 6px;
+  width: 2px;
+  background-color: var(--primary-color);
 }
 
-/* TITLES */
-.trajectoria-wrapper-title {
+.trajectoria-etapa {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* Needed to position the Demarquia dot */
-.trajectoria-section-dot {
+.trajectoria-etapa + .trajectoria-etapa {
+  margin-top: 18px;
+}
+
+.trajectoria-wrapper-title {
   position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: -14px;
 }
 
-/* SECOND DOT - DEMARQUIA */
-.trajectoria-dot-secondary {
-  width: 12px;
-  height: 12px;
-
-  background-color: var(--primary-color);
-  border-radius: 50%;
-
+.trajectoria-dot {
   position: absolute;
-
-  /* 1.5rem = gap between line and content */
-  left: -1.5rem;
-  top: 50%;
-
-  transform: translate(-50%, -50%);
+  top: 6px;
+  left: -27px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--primary-color);
 }
 
 .trajectoria-title-style {
-  font-size: var(--footer-title-font-size);
-  font-weight: bold;
-  color: var(--titles-color);
+  margin: 0;
   font-family: var(--secondary-text-font);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--titles-color);
 }
 
 .trajectoria-see-more {
-  font-size: var(--logo-principia-text);
   font-family: var(--secondary-text-font);
+  font-size: 15px;
   color: var(--primary-color);
 }
 
+.trajectoria-see-more-end {
+  align-self: flex-end;
+  margin-top: 10px;
+}
+
 .trajectoria-subtitle {
-  font-size: var(--logo-principia-text);
   font-family: var(--primary-text-font);
+  font-size: 14px;
+  line-height: 1.1;
   color: var(--text-color);
 }
-.publicacions-wrapper {
-  gap: 2rem;
-  padding: 0rem 20rem 15rem 10rem;
-  display: flex;
-  flex-direction: column;
+
+.trajectoria-etapa > .trajectoria-subtitle {
+  margin-bottom: 8px;
 }
+
+.publicacions-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 892px) 361px;
+  grid-template-areas:
+    "head head"
+    "books book";
+  justify-content: space-between;
+  row-gap: 40px;
+  padding: 90px var(--section-gutter) 89px;
+}
+
 .publicacions-wrapper-title {
+  grid-area: head;
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
-.publicacions-wrapper-llista-llibres {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+.publicacions-llibres {
+  grid-area: books;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 436px));
+  justify-content: space-between;
+  align-content: start;
+  gap: 22px 20px;
 }
 
-.publicacions-wrapper-llibres {
-  display: flex;
-  gap: 2rem;
-}
-
-.publicaions-img-wrapper {
-  width: 100%;
+/* "Reflexions" (165:695) */
+.publicaions-wrapper-llibres-publicacions {
+  grid-area: book;
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
 }
 
 .publicaions-img-wrapper img {
+  display: block;
   width: 100%;
+  height: 203px;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.publicacions-all-info-wrapper {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 20px 24px;
 }
 
 .publicacions-title {
+  margin: 0;
   font-family: var(--secondary-text-font);
-  font-size: var(--footer-title-font-size);
-  font-weight: bold;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--titles-color);
 }
 
 .publicacions-description {
-  font-family: var(--primary-color);
-  font-size: var(--text-font-size);
+  margin-top: 9px;
+  font-family: var(--primary-text-font);
+  font-size: 14px;
+  line-height: 1.1;
   color: var(--text-color);
 }
+
 .publicacions-price {
+  margin-top: 19px;
   font-family: var(--secondary-text-font);
-  font-size: var(--menu-title-font-size);
-  font-weight: bold;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--titles-color);
 }
-.publicacions-all-info-wrapper {
+
+.publicacions-all-info-wrapper .projectes-button-wrapper {
+  gap: 15px;
+  margin-top: 18px;
+}
+
+.publicacions-all-info-wrapper .projectes-button-buttons {
+  flex: 1;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: var(--secondary-text-font);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.publicacions-inclou {
+  margin: 13px 0 4px;
+  font-family: var(--primary-text-font);
+  font-size: 14px;
+  line-height: 1.1;
+  color: var(--titles-color);
+}
+
+/* Figma TRAJECTORIA_TABLET: Reflexions under the books. */
+@media (max-width: 1100px) {
+  .trajectoria-hero {
+    min-height: 640px;
+  }
+
+  .publicacions-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "books"
+      "book";
+  }
+
+  .publicacions-llibres {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Figma: Reflexions spans the column; price and buttons share a row. */
+  .publicaions-img-wrapper img {
+    height: 245px;
+  }
+
+  .publicacions-all-info-wrapper {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: center;
+  }
+
+  .publicacions-all-info-wrapper > * {
+    grid-column: 1 / -1;
+  }
+
+  .publicacions-all-info-wrapper > .publicacions-price {
+    grid-column: 1;
+  }
+
+  .publicacions-all-info-wrapper > .projectes-button-wrapper {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 19px;
+  }
+
+  .publicacions-all-info-wrapper .projectes-button-buttons {
+    flex: none;
+    width: 151px;
+  }
+}
+
+/* Figma TRAJECTORIA_MOBILE: "Reflexions" comes first, then the books in one column. */
+@media (max-width: 600px) {
+  .trajectoria-hero {
+    min-height: 0;
+  }
+
+  .trajectoria-wrapper {
+    padding: 40px 10px 40px;
+  }
+
+  .publicacions-wrapper {
+    grid-template-areas:
+      "book"
+      "head"
+      "books";
+    row-gap: 30px;
+    padding: 40px 10px 80px;
+  }
+
+  .publicaions-img-wrapper img {
+    height: 246px;
+  }
+
+  .publicacions-all-info-wrapper {
+    display: flex;
+    padding: 12px 14px 24px;
+  }
+
+  .publicacions-all-info-wrapper .projectes-button-buttons {
+    flex: 1;
+    width: auto;
+  }
+
+  .publicacions-wrapper-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .publicacions-llibres {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+/* "Més informació" pop-up (shell styles: components/Dialog.css) */
+.trajectoria-info-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  gap: 0.5rem;
+  gap: 1.25rem;
 }
 
-.publicaions-wrapper-llibres-publicacions {
-  border: 1px solid var(--primary-color);
-}
-
-@media (max-width: 768px) {
-  .publicacions-wrapper {
-    padding: 2rem;
-  }
-  .publicacions-wrapper-llibres{
-    display: flex;
-    flex-direction: column;
-  }
+.trajectoria-info-list h3,
+.trajectoria-info-list p {
+  margin: 0 0 0.4rem;
 }

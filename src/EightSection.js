@@ -1,4 +1,7 @@
-import { useState } from "react";
+import useCopyToClipboard from "./hooks/useCopyToClipboard";
+import { EMAIL, HANDLE, SOCIAL_URLS } from "./data/contacte";
+import { Link } from "react-router-dom";
+import ButtonTemplate from "./components/ButtonTemplate";
 import "./EightSection.css";
 import logo1 from "./assets/mail.png";
 import logo2 from "./assets/insta.png";
@@ -9,45 +12,41 @@ const valors = [
   {
     logo: logo1,
     title: "EMAIL",
-    description: "principia.coop@gmail.com",
+    description: EMAIL,
   },
   {
     logo: logo2,
     title: "INSTAGRAM",
-    url: "https://instagram.com/cooprincipia",
-    description: "cooprincipia",
+    url: SOCIAL_URLS.instagram,
+    description: HANDLE,
   },
   {
     logo: logo3,
     title: "TIKTOK",
-    url: "https://www.tiktok.com/@cooprincipia?is_from_webapp=1&sender_device=pc",
-    description: "cooprincipia",
+    url: SOCIAL_URLS.tiktok,
+    description: HANDLE,
   },
   {
     logo: logo4,
-    title: "X",
-    url: "https://x.com/cooprincipia?s=11&t=T4y1diKz2Vfgad3nJRHv5g",
-    description: "cooprincipia",
+    title: "X / TWITTER",
+    url: SOCIAL_URLS.x,
+    description: HANDLE,
   },
   {
     logo: logo5,
     title: "YOUTUBE",
-    url: "https://www.youtube.com/@cooprincipia",
-    description: "cooprincipia",
+    url: SOCIAL_URLS.youtube,
+    description: HANDLE,
   },
 ];
 
 function EightSection() {
-  const [copyMessage, setCopyMessage] = useState("");
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(valors[0].description);
-      setCopyMessage("Adreça de correu copiada!");
-    } catch {
-      setCopyMessage("No s'ha pogut copiar el correu. Torna-ho a provar.");
-    }
-  }
+  const { status: copyStatus, copy } = useCopyToClipboard();
+  const copyMessage = {
+    copied: "Adreça de correu copiada!",
+    error: "No s'ha pogut copiar el correu. Torna-ho a provar.",
+  }[copyStatus] ?? "";
+  const copyEmail = () => copy(valors[0].description);
 
   return (
     <div className="eighth-section">
@@ -89,6 +88,13 @@ function EightSection() {
           })}
           <div role="status" aria-live="polite">{copyMessage}</div>
         </div>
+        {/* Figma HOME_TABLET / HOME_MOBILE only. */}
+        <ButtonTemplate
+          as={Link}
+          to="/contacte"
+          text="Contacta amb nosaltres"
+          className="eighth-section-contact-button"
+        />
       </div>
     </div>
   );

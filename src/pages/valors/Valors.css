@@ -3,35 +3,106 @@
   width: 100%;
 }
 
+/* Figma ELS_NOSTRES_VALORS: a white 500px intro (413px tablet, 385px mobile). */
+.valors-hero {
+  min-height: 500px;
+}
+
+/* Figma "Democràcia Participativa" band (164:333): 274px, title 28px, 16px text in a
+   788px column, the suggestion button under it and "Descarrega PDF" top right. Mobile puts
+   both buttons side by side under the text. */
 .valors-section-2 {
-  background-color: var(--primarydark-color);
-  padding: 10rem 20rem 10rem 10rem;
-  display: flex;
-  gap: 25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 788px) auto;
+  grid-template-areas:
+    "title pdf"
+    "text ."
+    "button .";
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: start;
+  padding: 49px var(--section-gutter);
+  background-color: var(--primarydark-color);
 }
-@media (max-width: 768px) {
-  .valors-section-2 {
-    padding: 2rem;
-    gap: 0rem;
-  }
-}
+
 .valors-section-2-info {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: contents;
 }
 
 .valors-info-title {
+  grid-area: title;
   font-family: var(--secondary-text-font);
-  font-size: var(--menu-content-title-font-size);
-  font-weight: bold;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
   color: var(--background-color);
 }
 
 .valors-info-subtitle {
-  font-family: var(--primarydark-color);
-  font-size: var(--logo-principia-text);
-  color: var(--background-color);
+  grid-area: text;
+  margin-top: 16px;
+  font-family: var(--primary-text-font);
+  font-size: 16px;
+  line-height: 1.1;
+  text-align: justify;
+  color: var(--surface-color);
+}
+
+.valors-info-button {
+  grid-area: button;
+  justify-self: start;
+  margin: 27px 0 0 4px;
+  text-decoration: none;
+}
+
+.valors-section-2-button {
+  grid-area: pdf;
+  margin-top: 2px;
+}
+
+.template-button.valors-band-button {
+  height: 48px;
+  padding: 0 20px;
+}
+
+/* Figma VALOR rows: 1266px column, 69px under the band, 86px above the footer. */
+.valors-section-3 {
+  padding: 69px var(--section-gutter) 86px;
+}
+
+@media (max-width: 1100px) {
+  .valors-hero {
+    min-height: 413px;
+    padding-top: 94px;
+  }
+
+  .valors-section-2 {
+    grid-template-columns: minmax(0, 620px) auto;
+    padding: 40px 15px 49px 19px;
+  }
+
+  .valors-section-3 {
+    padding: 0 0 60px;
+  }
+}
+
+@media (max-width: 600px) {
+  .valors-hero {
+    min-height: 385px;
+    padding: 65px 12px 40px;
+  }
+
+  .valors-section-2 {
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "title title"
+      "text text"
+      "button pdf";
+    justify-content: start;
+    column-gap: 22px;
+    padding: 49px 17px 49px 13px;
+  }
+
+  .valors-section-2-button {
+    margin-top: 27px;
+  }
 }

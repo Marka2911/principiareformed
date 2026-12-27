@@ -1,35 +1,80 @@
+/* Figma page heroes (QUI_SOM 153:305, QUI_SOM_MOBILE 153:363): a 562px band (478px on
+   mobile) with a 24px label, the 56px/40px title and an 18px lead paragraph. */
 .menu-title {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  background-color: var(--surface-color);
+  min-height: 562px;
+  padding: 165px var(--section-gutter) 60px;
+  background-color: var(--hero-color);
+  font-family: var(--secondary-text-font);
+}
 
-  padding: 10rem 20rem 10rem 10rem;
-} @media (max-width: 768px) {
-  .menu-title {
-    padding: 2rem;
-  }
-}
 .menu-title-wrapper {
-  gap: 40px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
+
 .menu-title-title {
+  font-family: var(--secondary-text-font);
   font-size: var(--menu-title-font-size);
-  font-weight: var(--first-section-title-font-weight);
+  font-weight: 700;
+  line-height: normal;
   color: var(--primary-color);
 }
 
 .menu-title-subtitle {
+  max-width: 820px;
+  font-family: var(--secondary-text-font);
   font-size: var(--menu-subtitle-font-size);
+  font-weight: 700;
+  line-height: 0.99;
   color: var(--primarydark-color);
-  line-height: 1;
-  font-weight: bold;
 }
 
 .menu-title-description {
-  font-size: var(--menu-description-font-size);
+  max-width: 991px;
   font-family: var(--primary-text-font);
+  font-size: var(--menu-description-font-size);
+  line-height: 1.1;
+  text-align: justify;
   color: var(--text-color);
 }
 
+.menu-title-highlight {
+  color: var(--primary-color);
+}
+
+.menu-title-description + .menu-title-description {
+  margin-top: 8px;
+}
+
+.menu-title-subtitle + .menu-title-description {
+  margin-top: 12px;
+}
+
+.menu-title-wrapper > .projectes-button-wrapper {
+  margin-top: 20px;
+}
+
+@media (max-width: 1100px) {
+  .menu-title {
+    padding-top: 140px;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-title {
+    min-height: 478px;
+    padding: 43px 25px 45px;
+  }
+
+  .menu-title-subtitle + .menu-title-description {
+    margin-top: 22px;
+  }
+
+  .menu-title-description {
+    text-align: left;
+  }
+}

@@ -1,57 +1,69 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
 :root {
   --primary-color: #1fb6b9;
   --primary-color-opacity: rgba(31, 182, 185, 0.2);
   --primarydark-color: #0b5560;
   --background-color: #ffffff;
-  --surface-color: #cfe9e8;
+  --surface-color: #f7fafa; /* Figma "Surface" */
+  --hero-color: #cfe9e8; /* Figma page heroes (raw fill, no variable) */
   --titles-color: #0b5560;
   --text-color: #4a7a7e;
   --primary-text-font: "Inter", sans-serif;
   --secondary-text-font: "Plus Jakarta Sans", sans-serif;
   /* 24px */
-  --menu-title-font-size: clamp(18px, 1.5vw, 48px);
+  --menu-title-font-size: 24px;
   /* 56px */
-  --menu-subtitle-font-size: clamp(32px, 3.2vw, 112px);
+  --menu-subtitle-font-size: 56px;
   /* 18px */
-  --menu-description-font-size: clamp(14px, 1.1vw, 32px);
+  --menu-description-font-size: 18px;
   /* 28px */
-  --menu-content-title-font-size: clamp(20px, 1.75vw, 48px);
+  --menu-content-title-font-size: 28px;
   /* 16px */
-  --logo-principia-text: clamp(14px, 1vw, 32px);
+  --logo-principia-text: 16px;
   /* 12px */
-  --header-text-menu-font-size: clamp(11px, 0.8vw, 21px);
+  --header-text-menu-font-size: 12px;
   --header-text-menu-font-weight: 500;
   /* 21px */
-  --footer-title-font-size: clamp(17px, 1.3vw, 48px);
+  --footer-title-font-size: 21px;
   /* 18px */
-  --first-section-title-font-size: clamp(15px, 1.1vw, 48px);
+  --first-section-title-font-size: 18px;
   --first-section-title-font-weight: bold;
-  --first-section-subtitle-font-size: clamp(28px, 2.2vw, 112px);
+  --first-section-subtitle-font-size: 56px;
   /* 32px */
-  --second-section-subtitle-font-size: clamp(26px, 2vw, 96px);
+  --second-section-subtitle-font-size: 32px;
   /* 25px */
-  --third-section-projects-title-font-size: clamp(20px, 1.6vw, 48px);
+  --third-section-projects-title-font-size: 25px;
   --third-section-projects-title-font-weight: bold;
   /* 14px */
-  --text-font-size: clamp(13px, 0.9vw, 32px);
+  --text-font-size: 14px;
   /* Calm entrances; direct controls respond more quickly. */
   --motion-duration-fast: 180ms;
   --motion-duration-reveal: 600ms;
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-feedback: cubic-bezier(0.2, 0, 0, 1);
-  --header-offset: 102px;
+  --header-offset: 74px;
+  /* Figma: content sits in a 1270px column (x=325 at 1920px), 22px from the edge on tablet and mobile.
+     The % resolves against the section that uses it. */
+  --section-gutter: max(22px, calc((100% - 1270px) / 2));
 }
 
 html {
   scroll-padding-top: calc(var(--header-offset) + 16px);
 }
 
+/* Figma uses fixed sizes at every width; only the hero titles shrink on mobile. */
+@media (min-width: 1101px) {
+  :root {
+    --section-gutter: max(48px, calc((100% - 1270px) / 2));
+  }
+}
+
 @media (max-width: 600px) {
   :root {
-    --header-offset: 82px;
+    --menu-subtitle-font-size: 40px;
+    --first-section-subtitle-font-size: 40px;
   }
 }
 
@@ -105,8 +117,19 @@ html {
   text-decoration-color: transparent;
   text-underline-offset: 4px;
   transition: text-decoration-color var(--motion-duration-fast) var(--motion-ease-feedback);
+  font-family: var(--secondary-text-font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary-color);
 }
 
+/* Figma: "→" links are Plus Jakarta Sans SemiBold 15, teal; a few are dark, "Saber més" is Regular. */
+.motion-link.motion-link-dark {
+  color: var(--titles-color);
+}
+.motion-link.motion-link-light {
+  font-weight: 400;
+}
 .motion-link:focus-visible {
   text-decoration-color: currentColor;
 }
@@ -127,21 +150,6 @@ html {
 .eighth-section-contact-item {
   transition: transform var(--motion-duration-fast) var(--motion-ease-feedback),
     box-shadow var(--motion-duration-fast) var(--motion-ease-feedback);
-}
-
-.first-section-text-buttons-wrapper > .projectes-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
-  line-height: normal;
-  /* Match the original nested link's browser colors. */
-  color: #0000ee;
-}
-
-.first-section-text-buttons-wrapper > .projectes-button:visited {
-  color: #551a8b;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -188,4 +196,24 @@ body {
 code {
   font-family:
     source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Figma HOME_MOBILE: section descriptions are left aligned (justified from tablet up). */
+@media (max-width: 600px) {
+  body [class$="-section-text-description"] {
+    text-align: left;
+  }
 }

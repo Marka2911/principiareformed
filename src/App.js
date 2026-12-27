@@ -13,6 +13,13 @@ import Header from "./Header";
 import Footer from "./Footer";
 import Projectes from "./pages/projectes/Projectes.js";
 import ErrorPage from "./pages/errorpage/ErrorPage.js";
+import { AuthProvider, RequireRole } from "./auth/AuthContext";
+import GestioLayout from "./components/gestio/GestioLayout";
+import AuthForm from "./pages/auth/AuthForm";
+import Reunions from "./pages/reunions/Reunions";
+import Documents from "./pages/documents/Documents";
+import DocumentEditor from "./pages/documents/DocumentEditor";
+import Usuaris from "./pages/admin/Usuaris";
 function SiteLayout() {
     const scopeRef = useRef(null);
     const location = useLocation();
@@ -22,6 +29,8 @@ function SiteLayout() {
     useLayoutEffect(() => {
         if (previousPath.current !== location.pathname && navigationType !== "POP" && !location.hash) {
             window.scrollTo(0, 0);
+        } else if (location.hash && navigationType !== "POP") {
+            document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
         }
         previousPath.current = location.pathname;
     }, [location.pathname, location.hash, navigationType]);
@@ -41,6 +50,15 @@ function SiteLayout() {
                     <Route path="/entitats" element={<Entitats />} />
                     <Route path="/contacte" element={<Contacte />} />
                     <Route path="/errorpage" element={<ErrorPage />} />
+                    <Route path="/login" element={<AuthForm mode="login" key="login" />} />
+                    <Route path="/registre" element={<AuthForm mode="registre" key="registre" />} />
+                    <Route element={<GestioLayout />}>
+                        <Route path="/reunions" element={<Reunions />} />
+                        <Route path="/documents" element={<Documents />} />
+                        <Route path="/documents/:meetingId/:data" element={<DocumentEditor />} />
+                        <Route path="/usuaris" element={<RequireRole roles={["admin"]}><Usuaris /></RequireRole>} />
+                    </Route>
+                    <Route path="*" element={<ErrorPage />} />
                 </Routes>
                 <Footer/>
             </div>
@@ -48,7 +66,7 @@ function SiteLayout() {
 }
 
 function App() {
-    return <BrowserRouter><SiteLayout /></BrowserRouter>;
+    return <BrowserRouter><AuthProvider><SiteLayout /></AuthProvider></BrowserRouter>;
 }
 
 export default App;

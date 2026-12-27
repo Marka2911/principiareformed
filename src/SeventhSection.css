@@ -1,5 +1,5 @@
 .seventh-section {
-  padding: 5rem 10rem 5rem 10rem;
+  padding: 60px var(--section-gutter) 48px;
   font-family: var(--primary-text-font);
   font-size: var(--header-text-menu-font-size);
   color: var(--text-color);
@@ -7,11 +7,6 @@
   /* font-weight: var(--header-text-menu-font-weight); */
 }
 
-@media (max-width: 768px) {
-  .seventh-section {
-    padding: 2rem 2rem 2rem 2rem;
-  }
-}
 
 .seventh-section-wrapper {
     width: 100%;
@@ -35,21 +30,29 @@
   width: 100%;
 }
 .seventh-section-text-title {
-  font-size: var(--header-text-menu-font-size);
-  font-weight: var(--second-section-title-font-weight);
+  font-size: 12px;
+  font-weight: 500;
   color: var(--primary-color);
+  font-family: var(--secondary-text-font);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
 }
 
 .seventh-section-text-subtitle {
   font-size: var(--second-section-subtitle-font-size);
-  color: var(--primarydark-color);
-  line-height: 1;
-  font-weight: bold;
+  color: var(--titles-color);
+  line-height: 1.26;
+  font-weight: 700;
+  font-family: var(--secondary-text-font);
 }
 
 .seventh-section-text-description {
-  font-size: var(--text-font-size);
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: normal;
+  font-family: var(--primary-text-font);
+  font-weight: 400;
+  color: var(--text-color);
+  text-align: justify;
 }
 
 .seventh-section-left {
@@ -63,12 +66,16 @@
   display: flex;
 }
 .seventh-section-right-text-title {
-  font-size: var(--first-section-title-font-size);
-  font-weight: var(--first-section-title-font-weight);
+  font-size: 18px;
+  font-weight: 600;
+  font-family: var(--secondary-text-font);
+  color: var(--titles-color);
 }
 .seventh-section-right-text-description {
-  font-size: var(--text-font-size);
-  font-weight: 300;
+  font-size: 14px;
+  font-weight: 400;
+  font-family: var(--primary-text-font);
+  color: var(--text-color);
 }
 .seventh-section-valors-wrapper {
   width: 60%;
@@ -79,4 +86,47 @@
 
 .seventh-section-valors{
     width: auto;
+}
+
+.seventh-section-left svg {
+  display: block;
+  color: var(--titles-color);
+}
+
+/* Figma HOME_TABLET: the eight values in two columns, a teal rule on the left and no icons;
+   HOME_MOBILE: one column. */
+@media (max-width: 1100px) {
+  .seventh-section-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+
+  .seventh-section-text-wrapper {
+    grid-column: 1 / -1;
+  }
+
+  .seventh-section-valors-wrapper {
+    width: auto;
+    gap: 16px;
+  }
+
+  .seventh-section-left {
+    display: none;
+  }
+
+  .seventh-section-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 9px;
+    border-left: 2px solid var(--primary-color);
+  }
+}
+
+@media (max-width: 600px) {
+  .seventh-section-wrapper {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 }

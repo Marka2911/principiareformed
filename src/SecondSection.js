@@ -17,7 +17,7 @@ function SecondSection() {
             defensar: justícia social, transparència, inclusió, sostenibilitat,
             compromís comunitari…
           </div>
-          <Link key="qui-som" to="/qui-som" className="second-section-text-title motion-link">Coneix-nos a fons → </Link>
+          <Link key="qui-som" to="/qui-som" className="motion-link">Coneix-nos a fons → </Link>
         </div>
         <div className="second-section-image-wrapper">
           <img

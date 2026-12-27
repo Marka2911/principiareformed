@@ -1,14 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import useCopyToClipboard from "./hooks/useCopyToClipboard";
+import { EMAIL } from "./data/contacte";
 import logo_principia from "./assets/logo_principia_white.png";
 import { FiHeart } from "react-icons/fi";
 import ButtonTemplate from "./components/ButtonTemplate.js";
 import "./Footer.css";
 import { Link } from "react-router-dom";
 function Footer() {
-  const [emailCopied, setEmailCopied] = useState(false);
-  const tooltipTimeout = useRef(null);
-
-  useEffect(() => () => clearTimeout(tooltipTimeout.current), []);
+  const { status: copyStatus, copy } = useCopyToClipboard({ resetAfter: 2000 });
 
   return (
     <footer className="footer">
@@ -25,7 +23,7 @@ function Footer() {
               Donant veu a allò que tothom sent.
             </div>
             <div className="footer-logo-section-button">
-              <ButtonTemplate text="Fes una donació" icon={FiHeart} />
+              <ButtonTemplate text="Fes una donació" icon={FiHeart} className="template-button-small" />
             </div>
           </div>
           <div className="footer-info-section">
@@ -64,7 +62,7 @@ function Footer() {
               <Link
                 className="footer-section-text"
                 key="contacte"
-                to="contacte"
+                to="/contacte"
               >
                 Contacte
               </Link>
@@ -74,27 +72,18 @@ function Footer() {
             className="footer-info-section footer-contact-section"
             role="button"
             tabIndex={0}
-            aria-label="Copia el correu electrònic principia.coop@gmail.com"
+            aria-label={`Copia el correu electrònic ${EMAIL}`}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === " ") {
                 event.preventDefault();
                 event.currentTarget.click();
               }
             }}
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText("principia.coop@gmail.com");
-                setEmailCopied(true);
-                clearTimeout(tooltipTimeout.current);
-                tooltipTimeout.current = setTimeout(() => setEmailCopied(false), 2000);
-              } catch (error) {
-                console.error("Failed to copy email to clipboard", error);
-              }
-            }}
+            onClick={() => copy(EMAIL)}
           >
             <div className="footer-section-title">CONTACTE</div>
-            <div className="footer-section-text">principia.coop@gmail.com</div>
-            {emailCopied && (
+            <div className="footer-section-text">{EMAIL}</div>
+            {copyStatus === "copied" && (
               <span className="footer-copy-tooltip" role="status">
                 Email copiat!
               </span>

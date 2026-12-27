@@ -1,143 +1,210 @@
+/* Figma PROJECTES (158:393 / 160:338): section label 24px, a 1267px white card with the
+   logo in a 204px column, 22px title, status pill, 16px text and inline feature rows. */
 .projectes-template {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 10rem 20rem 5rem 10rem;
-}
-@media (max-width: 768px) {
-  .projectes-template {
-    padding: 2rem;
-  }
+  padding: 59px var(--section-gutter) 60px;
 }
 
 .projectes-title {
-  font-size: var(--menu-title-font-size);
+  font-family: var(--secondary-text-font);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: normal;
   color: var(--primary-color);
-  font-weight: bold;
 }
 
 .projectes-subtitle {
-  font-size: var(--logo-principia-text);
+  margin: 4px 0 22px;
+  font-family: var(--primary-text-font);
+  font-size: 16px;
+  line-height: 0.99;
   color: var(--text-color);
 }
+
 .projectes-box {
-  border: 2px solid var(--surface-color);
-  border-radius: 15px;
-  display: flex;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 204px minmax(0, 1fr);
+  border-radius: 16px;
   background-color: var(--background-color);
-  padding: 3rem;
+  padding: 31px 23px 31px 0;
 }
 
+/* The share status sits over the card's bottom padding so it doesn't change the card height. */
+.projectes-box {
+  position: relative;
+}
+
+.projectes-box .box-share-status {
+  position: absolute;
+  right: 23px;
+  bottom: 8px;
+  min-height: 0;
+  margin: 0;
+}
+
+.projectes-template:last-child {
+  padding-bottom: 149px;
+}
+
+.projectes-box-bordered {
+  border: 1px solid var(--primary-color);
+}
+
+/* The logo PNGs carry a 26% transparent margin: Figma sets them at 242px from -31px. */
 .projectes-box-image-wrapper {
-  display: flex;
-  align-items: flex-start;
-  width: 50%;
+  position: relative;
+  height: 180px;
 }
 
 .projectes-box-image-wrapper img {
-  width: 100%;
+  position: absolute;
+  top: -60px;
+  left: -31px;
+  width: 242px;
+  height: 242px;
   object-fit: contain;
-}
-
-.box-title {
-  font-size: var(--footer-title-font-size);
-  color: var(--titles-color);
-  font-weight: bold;
-}
-
-.box-subtitle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--text-font-size);
-  font-style: var(--primary-text-font);
-  color: var(--titles-color);
-  font-weight: 500;
-  width: fit-content;
-  background-color: var(--surface-color);
-  padding: 5px;
-  border-radius: 15px;
+  pointer-events: none;
 }
 
 .projectes-box-text-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.box-title {
+  font-family: var(--secondary-text-font);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 0.99;
+  color: var(--titles-color);
+}
+
+.box-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  margin-top: 17px;
+  padding: 0 12px 0 8px;
+  border-radius: 99px;
+  font-family: var(--primary-text-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--titles-color);
 }
 
 .box-description {
-  font-size: var(--logo-prinicia-text);
+  margin-top: 28px;
   font-family: var(--primary-text-font);
+  font-size: 16px;
+  line-height: 1.15;
+  text-align: justify;
   color: var(--text-color);
-  font-weight: 300;
 }
 
 .box-que-faras {
-  font-size: var(--logo-prinicia-text);
+  margin-top: 20px;
   font-family: var(--secondary-text-font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 0.99;
   color: var(--titles-color);
-  font-weight: bold;
 }
 
 .box-to-do-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding-left: 1rem;
+  gap: 9px;
+  margin-top: 19px;
+  padding-left: 13px;
 }
 
 .box-to-do-text {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: flex-start;
+  gap: 13px;
 }
 
-.box-to-do-title {
-  color: var(--titles-color);
-  font-style: var(--secondary-text-font);
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.box-to-do-description {
-  font-size: var(--logo-prinicia-text);
+.box-to-do-line {
+  margin: 0;
   font-family: var(--primary-text-font);
+  font-size: 15px;
+  line-height: 1.15;
   color: var(--text-color);
 }
 
+.box-to-do-title {
+  font-family: var(--secondary-text-font);
+  font-weight: 600;
+  color: var(--titles-color);
+}
+
 .box-to-do-icon {
+  flex: none;
+  margin-top: 2px;
   color: var(--primary-color);
+}
+
+.projectes-box .box-line {
+  align-self: stretch;
+  height: 1px;
+  margin: 37px 0 21px;
 }
 
 .box-button-wrapper {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  gap: 16px;
 }
 
 .box-button-left-wrapper {
   display: flex;
-  gap: 1rem;
+  gap: 10px;
   align-items: center;
 }
+
+.box-button-or {
+  font-family: var(--primary-text-font);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  color: var(--text-color);
+}
+
 .box-button-left {
-  height: 100%;
-  padding: 15px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: var(--surface-color);
-  border: 0px;
-  border-radius: 10px;
-  gap: 0.75rem;
+  gap: 10px;
+  width: 244px;
+  height: 59px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--primary-color-opacity);
+  cursor: pointer;
+  text-align: left;
 }
+
+a.box-button-left {
+  color: inherit;
+  text-decoration: none;
+}
+
 .box-button-left:hover {
   box-shadow: 0 4px 12px rgba(8, 62, 70, 0.12);
 }
+
 .box-button-left:active {
   box-shadow: none;
 }
+
 .box-button-left:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 4px;
@@ -145,35 +212,45 @@
 
 .box-button-left-icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: var(--primary-color);
-  font-size: var(--first-section-title-font-size);
+  color: var(--titles-color);
+  font-size: 18px;
 }
 
 .box-button-left-text {
-  gap: 0.5rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: start;
-  width: 100%;
+  gap: 6px;
 }
 
 .box-butotn-left-text-title {
-  font-style: var(--secondary-text-font);
-  font-size: var(--text-font-size);
+  font-family: var(--secondary-text-font);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.15;
   color: var(--titles-color);
-  font-weight: bold;
 }
 
 .box-button-left-text-subtitle {
-  font-style: var(--primary-text-font);
-  font-size: var(--text-font-size);
+  font-family: var(--primary-text-font);
+  font-size: 12px;
+  line-height: 1.15;
   color: var(--titles-color);
-  font-weight: 500;
+  white-space: nowrap;
 }
+
+.box-button-wrapper .projectes-button-wrapper {
+  gap: 15px;
+}
+
+.box-button-wrapper .projectes-button-buttons {
+  height: 41px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font-family: var(--secondary-text-font);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 /* POPUP */
 
 .projectes-popup-overlay {
@@ -266,19 +343,130 @@
     translate: none;
   }
 }
-@media (max-width: 768px) {
+
+/* "Vull ser notificat": a mailto link styled like the outlined button in Figma */
+.box-button-notify {
+  width: auto;
+  height: 41px;
+  background-color: transparent;
+  border: 1px solid var(--primary-color);
+  color: inherit;
+  text-decoration: none;
+}
+
+.box-share-status {
+  min-height: 1.2em;
+  margin-top: 0.5rem;
+  font-family: var(--primary-text-font);
+  font-size: var(--text-font-size);
+  color: var(--primary-color);
+  text-align: right;
+}
+
+/* Figma PROJECTES_TABLET: the divider and the action row run under the logo column too;
+   the two app links stack on the left, "Veure detall" / "Compartir" stay on the right. */
+@media (max-width: 1100px) {
   .projectes-box {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: 149px minmax(0, 1fr);
+    padding: 31px 23px 28px 28px;
   }
-  .box-to-do-text {
-    flex-direction: column;
+
+  .projectes-box-text-wrapper {
+    display: contents;
+  }
+
+  .projectes-box-image-wrapper {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+  }
+
+  .projectes-box-image-wrapper img {
+    left: -59px;
+  }
+
+  .projectes-box-text-wrapper > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .projectes-box .box-line,
+  .projectes-box .box-button-wrapper {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+
+  .box-button-wrapper {
     align-items: flex-start;
   }
+
+  .box-button-left-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .box-button-or {
+    display: none;
+  }
+
+  .box-button-wrapper .projectes-button-wrapper {
+    margin-top: 9px;
+  }
+}
+
+/* Figma PROJECTES_MOBILE: one column, logo on top; the app links are centred and the two
+   actions share the width. */
+@media (max-width: 600px) {
+  .projectes-template {
+    padding: 40px 11px 60px;
+  }
+
+  .projectes-box {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 31px 13px 20px;
+  }
+
+  .projectes-box-image-wrapper {
+    grid-row: auto;
+    height: 161px;
+  }
+
+  .projectes-box-image-wrapper img {
+    left: -44px;
+  }
+
+  .projectes-box-text-wrapper > * {
+    grid-column: 1;
+  }
+
+  .projectes-box .box-line {
+    margin: 20px -6px 17px;
+  }
+
   .box-button-wrapper {
     flex-direction: column;
-    gap: 2rem;
-    justify-content: center;
+    align-items: stretch;
+    gap: 17px;
+  }
+
+  .box-button-left-wrapper {
     align-items: center;
+  }
+
+  .box-button-notify {
+    align-self: center;
+  }
+
+  .box-button-wrapper .projectes-button-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 0 -6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .projectes-template:last-child {
+    padding-bottom: 53px;
   }
 }

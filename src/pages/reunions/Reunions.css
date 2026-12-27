@@ -1,0 +1,340 @@
+.reunions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ---------- Calendar ---------- */
+
+.calendari-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calendari-title {
+  margin: 0;
+}
+
+.calendari-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendari-grid {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--primary-color-opacity);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.calendari-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.calendari-weekday {
+  padding: 0.6rem 0.5rem;
+  background: var(--surface-color);
+  font-family: var(--secondary-text-font);
+  font-weight: 700;
+  font-size: 0.85em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--primarydark-color);
+}
+
+.calendari-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  min-height: 104px;
+  padding: 0.4rem;
+  border: 0;
+  border-top: 1px solid var(--primary-color-opacity);
+  border-left: 1px solid var(--primary-color-opacity);
+  background: var(--background-color);
+  font: inherit;
+  text-align: left;
+  color: var(--primarydark-color);
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-ease-feedback);
+}
+
+.calendari-row > .calendari-cell:first-child {
+  border-left: 0;
+}
+
+.calendari-cell-out {
+  background: #f7fbfb;
+  color: rgba(74, 122, 126, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .calendari-cell:hover {
+    background: rgba(207, 233, 232, 0.45);
+  }
+}
+
+.calendari-cell:focus-visible {
+  outline: 2px solid var(--primarydark-color);
+  outline-offset: -2px;
+}
+
+.calendari-cell-selected {
+  background: var(--primary-color-opacity);
+  box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+.calendari-day {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.calendari-cell-today .calendari-day {
+  background: var(--primarydark-color);
+  color: var(--background-color);
+}
+
+.calendari-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.calendari-chip {
+  display: block;
+  overflow: hidden;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.78em;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--background-color);
+}
+
+.calendari-chip-espontania {
+  background: var(--primary-color);
+}
+
+.calendari-chip-permanent {
+  background: var(--primarydark-color);
+}
+
+.calendari-chip-cancel·lada {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.calendari-chip-finalitzada {
+  box-shadow: inset 3px 0 0 #8fe0b0;
+}
+
+.calendari-chip-time {
+  font-weight: 600;
+}
+
+.calendari-more {
+  font-size: 0.75em;
+  font-weight: 600;
+  color: var(--primarydark-color);
+}
+
+.calendari-dot {
+  display: none;
+}
+
+.calendari-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.9em;
+}
+
+.calendari-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.calendari-legend-swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* ---------- Side panel ---------- */
+
+.reunions-side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: calc(var(--header-offset) + 1rem);
+}
+
+.reunions-day-title::first-letter {
+  text-transform: uppercase;
+}
+
+.reunions-day-list,
+.reunions-upcoming {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.reunio-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem 0 0.9rem 0.9rem;
+  border-left: 4px solid var(--primary-color);
+}
+
+.reunio-item-permanent {
+  border-left-color: var(--primarydark-color);
+}
+
+.reunio-item + .reunio-item {
+  border-top: 1px solid var(--primary-color-opacity);
+}
+
+.reunio-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.reunio-item-title {
+  margin: 0;
+  font-family: var(--secondary-text-font);
+  font-size: 1.05em;
+  color: var(--titles-color);
+}
+
+.reunio-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92em;
+}
+
+.reunio-item-meta svg {
+  vertical-align: -2px;
+}
+
+.reunio-item-desc {
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.reunio-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.reunio-item-actions .gestio-btn {
+  padding: 0.45rem 0.8rem;
+}
+
+.reunio-delete {
+  color: #b3261e;
+}
+
+.reunions-upcoming-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--primarydark-color);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.reunions-upcoming-item .calendari-legend-swatch {
+  margin-top: 0.3em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reunions-upcoming-item:hover strong {
+    text-decoration: underline;
+  }
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .reunions-layout {
+    grid-template-columns: 1fr;
+  }
+  .reunions-side {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .calendari.gestio-card {
+    padding: 0.75rem;
+  }
+  .calendari-cell {
+    min-height: 54px;
+    align-items: center;
+    padding: 0.3rem 0.1rem;
+  }
+  .calendari-day {
+    align-self: center;
+  }
+  .calendari-chips {
+    display: none;
+  }
+  .calendari-dot {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-color);
+  }
+  .calendari-weekday {
+    padding: 0.5rem 0.1rem;
+    font-size: 0.75em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendari-cell {
+    transition: none;
+  }
+}

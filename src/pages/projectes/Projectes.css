@@ -1,0 +1,13 @@
+/* Figma PROJECTES: the intro band is 655px tall (the actuals band starts at y=728). */
+@media (min-width: 1101px) {
+  .projectes-hero {
+    min-height: 655px;
+  }
+}
+
+@media (max-width: 600px) {
+  .projectes-hero {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
